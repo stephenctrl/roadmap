@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
+import { AccountModal, type SyncConflict } from './components/AccountModal';
 import { AimlView } from './components/AimlView';
 import { DiagramView } from './components/DiagramView';
 import { ItemDrawer } from './components/ItemDrawer';
@@ -10,12 +12,21 @@ import { PortfolioView } from './components/PortfolioView';
 import { SecurityView } from './components/SecurityView';
 import { TopNav } from './components/TopNav';
 import {
+  LAST_SYNCED_USER_KEY,
+  LOCAL_UPDATED_AT_KEY,
   STORAGE_KEY,
-  createInitialState,
   cycleStatus,
   getGlobalStats,
+  hasLocalProgress,
   loadRoadmapState,
+  mergeRoadmapState,
 } from './data/roadmapData';
+import {
+  fetchRemoteRoadmapState,
+  getDisplayUsername,
+  getSupabaseClient,
+  upsertRemoteRoadmapState,
+} from './lib/supabase';
 import type {
   AiLogEntry,
   AimlFeatureStatus,
@@ -39,14 +50,220 @@ export default function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [drawerTarget, setDrawerTarget] = useState<DrawerTarget | null>(null);
   const [modalMode, setModalMode] = useState<'export' | 'import' | null>(null);
+  const [isAccountModalOpen, setIsAccountModalOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const [localUpdatedAt, setLocalUpdatedAt] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(LOCAL_UPDATED_AT_KEY);
+    } catch {
+      return null;
+    }
+  });
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [syncConflict, setSyncConflict] = useState<SyncConflict | null>(null);
+
+  const remoteReadyUserIdRef = useRef<string | null>(null);
+  const isApplyingRemoteRef = useRef(false);
+  const hasMountedRef = useRef(false);
+  const latestStateRef = useRef<RoadmapState>(state);
+  latestStateRef.current = state;
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!hasMountedRef.current) {
+        hasMountedRef.current = true;
+        return;
+      }
+      if (isApplyingRemoteRef.current) {
+        isApplyingRemoteRef.current = false;
+        return;
+      }
+      const nowIso = new Date().toISOString();
+      localStorage.setItem(LOCAL_UPDATED_AT_KEY, nowIso);
+      setLocalUpdatedAt(nowIso);
     } catch {
       // Ignore storage quota errors
     }
   }, [state]);
+
+  const applyRemoteState = useCallback(
+    (userId: string, remoteState: Partial<RoadmapState>, remoteUpdatedAt: string) => {
+      const merged = mergeRoadmapState(remoteState);
+      isApplyingRemoteRef.current = true;
+      setState(merged);
+      const ts = remoteUpdatedAt || new Date().toISOString();
+      try {
+        localStorage.setItem(LOCAL_UPDATED_AT_KEY, ts);
+        localStorage.setItem(LAST_SYNCED_USER_KEY, userId);
+      } catch {
+        // Ignore storage quota errors
+      }
+      setLocalUpdatedAt(ts);
+      setLastSyncedAt(ts);
+      setSyncConflict(null);
+      remoteReadyUserIdRef.current = userId;
+    },
+    []
+  );
+
+  const pushStateToCloud = useCallback(
+    async (userId: string, payload: RoadmapState) => {
+      const serverTs = await upsertRemoteRoadmapState(userId, payload);
+      try {
+        localStorage.setItem(LOCAL_UPDATED_AT_KEY, serverTs);
+        localStorage.setItem(LAST_SYNCED_USER_KEY, userId);
+      } catch {
+        // Ignore storage quota errors
+      }
+      setLocalUpdatedAt(serverTs);
+      setLastSyncedAt(serverTs);
+      setSyncConflict(null);
+      remoteReadyUserIdRef.current = userId;
+    },
+    []
+  );
+
+  const hydrateFromSupabase = useCallback(
+    async (signedInUser: User, forcePull = false) => {
+      setIsSyncing(true);
+      setSyncError(null);
+      try {
+        const remote = await fetchRemoteRoadmapState(signedInUser.id);
+        if (!remote) {
+          await pushStateToCloud(signedInUser.id, latestStateRef.current);
+          return;
+        }
+
+        if (forcePull) {
+          applyRemoteState(signedInUser.id, remote.state, remote.updatedAt);
+          return;
+        }
+
+        const localHasData = hasLocalProgress(latestStateRef.current);
+        if (!localHasData) {
+          applyRemoteState(signedInUser.id, remote.state, remote.updatedAt);
+          return;
+        }
+
+        let lastSyncedUser: string | null = null;
+        let storedLocalUpdatedAt: string | null = null;
+        try {
+          lastSyncedUser = localStorage.getItem(LAST_SYNCED_USER_KEY);
+          storedLocalUpdatedAt = localStorage.getItem(LOCAL_UPDATED_AT_KEY);
+        } catch {
+          // Ignore storage read errors
+        }
+
+        if (lastSyncedUser === signedInUser.id) {
+          const localMs = Date.parse(storedLocalUpdatedAt || '') || 0;
+          const remoteMs = Date.parse(remote.updatedAt || '') || 0;
+          if (localMs > remoteMs + 1500) {
+            await pushStateToCloud(signedInUser.id, latestStateRef.current);
+          } else if (remoteMs > localMs + 1500) {
+            applyRemoteState(signedInUser.id, remote.state, remote.updatedAt);
+          } else {
+            setLastSyncedAt(remote.updatedAt || new Date().toISOString());
+            setSyncConflict(null);
+            remoteReadyUserIdRef.current = signedInUser.id;
+          }
+          return;
+        }
+
+        const mergedRemote = mergeRoadmapState(remote.state);
+        if (JSON.stringify(mergedRemote) === JSON.stringify(latestStateRef.current)) {
+          try {
+            localStorage.setItem(LAST_SYNCED_USER_KEY, signedInUser.id);
+          } catch {
+            // Ignore
+          }
+          setLastSyncedAt(remote.updatedAt || new Date().toISOString());
+          setSyncConflict(null);
+          remoteReadyUserIdRef.current = signedInUser.id;
+          return;
+        }
+
+        remoteReadyUserIdRef.current = null;
+        setSyncConflict({
+          remoteState: remote.state,
+          remoteUpdatedAt: remote.updatedAt,
+        });
+        setIsAccountModalOpen(true);
+      } catch (err) {
+        setSyncError(
+          err instanceof Error ? err.message : 'Unable to sync with Supabase.'
+        );
+      } finally {
+        setIsSyncing(false);
+      }
+    },
+    [applyRemoteState, pushStateToCloud]
+  );
+
+  useEffect(() => {
+    const client = getSupabaseClient();
+    if (!client) return;
+
+    let mounted = true;
+
+    void client.auth.getSession().then(({ data }) => {
+      if (!mounted) return;
+      const nextUser = data.session?.user ?? null;
+      setUser(nextUser);
+      if (nextUser) {
+        void hydrateFromSupabase(nextUser);
+      }
+    });
+
+    const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
+      const nextUser = session?.user ?? null;
+      setUser(nextUser);
+      if (nextUser) {
+        if (remoteReadyUserIdRef.current !== nextUser.id) {
+          void hydrateFromSupabase(nextUser);
+        }
+      } else {
+        remoteReadyUserIdRef.current = null;
+        setLastSyncedAt(null);
+        setSyncError(null);
+        setSyncConflict(null);
+        try {
+          localStorage.removeItem(LAST_SYNCED_USER_KEY);
+        } catch {
+          // Ignore
+        }
+      }
+    });
+
+    return () => {
+      mounted = false;
+      listener.subscription.unsubscribe();
+    };
+  }, [hydrateFromSupabase]);
+
+  useEffect(() => {
+    if (!user || syncConflict || remoteReadyUserIdRef.current !== user.id) return;
+
+    const timer = window.setTimeout(() => {
+      setIsSyncing(true);
+      setSyncError(null);
+      void pushStateToCloud(user.id, state)
+        .catch((err) => {
+          setSyncError(
+            err instanceof Error ? err.message : 'Unable to save to Supabase.'
+          );
+        })
+        .finally(() => {
+          setIsSyncing(false);
+        });
+    }, 700);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [state, user, syncConflict, pushStateToCloud]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -478,15 +695,44 @@ export default function App() {
   }
 
   function handleImportState(parsed: Partial<RoadmapState>) {
-    const base = createInitialState();
-    setState({
-      ...base,
-      ...parsed,
-      activeView: parsed.activeView ?? base.activeView,
-    });
+    setState(mergeRoadmapState(parsed));
+  }
+
+  async function handlePushToCloud() {
+    if (!user) return;
+    setIsSyncing(true);
+    setSyncError(null);
+    try {
+      await pushStateToCloud(user.id, latestStateRef.current);
+    } catch (err) {
+      setSyncError(
+        err instanceof Error ? err.message : 'Unable to save to Supabase.'
+      );
+    } finally {
+      setIsSyncing(false);
+    }
+  }
+
+  async function handlePullFromCloud() {
+    if (!user) return;
+    await hydrateFromSupabase(user, true);
+  }
+
+  async function handleResolveConflictUseCloud() {
+    if (!user || !syncConflict) return;
+    applyRemoteState(
+      user.id,
+      syncConflict.remoteState,
+      syncConflict.remoteUpdatedAt
+    );
+  }
+
+  async function handleResolveConflictUseLocal() {
+    await handlePushToCloud();
   }
 
   const showSidebar = state.activeView === 'phases';
+  const displayUsername = getDisplayUsername(user);
 
   return (
     <div className="min-h-screen flex flex-col bg-zinc-ground text-on-surface">
@@ -495,10 +741,13 @@ export default function App() {
         activeView={state.activeView}
         globalStats={globalStats}
         showSidebarToggle={showSidebar}
+        username={displayUsername}
+        hasSyncConflict={Boolean(syncConflict)}
         onToggleTheme={handleToggleTheme}
         onSelectView={handleSelectView}
         onOpenSidebar={() => setIsSidebarOpen(true)}
         onOpenModal={(mode) => setModalMode(mode)}
+        onOpenAccountModal={() => setIsAccountModalOpen(true)}
         onOpenPhaseResources={() =>
           setDrawerTarget({ kind: 'phase-resources', phaseId: activePhase.id })
         }
@@ -657,6 +906,21 @@ export default function App() {
         state={state}
         onClose={() => setModalMode(null)}
         onImport={handleImportState}
+      />
+
+      <AccountModal
+        isOpen={isAccountModalOpen}
+        user={user}
+        lastSyncedAt={lastSyncedAt}
+        localUpdatedAt={localUpdatedAt}
+        isSyncing={isSyncing}
+        syncError={syncError}
+        syncConflict={syncConflict}
+        onClose={() => setIsAccountModalOpen(false)}
+        onSyncNow={handlePushToCloud}
+        onPullRemote={handlePullFromCloud}
+        onResolveConflictUseCloud={handleResolveConflictUseCloud}
+        onResolveConflictUseLocal={handleResolveConflictUseLocal}
       />
     </div>
   );

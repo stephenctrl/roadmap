@@ -1,4 +1,5 @@
 import {
+  Cloud,
   FileJson,
   FileUp,
   Link2,
@@ -14,10 +15,13 @@ interface TopNavProps {
   activeView: WorkspaceView;
   globalStats: GlobalStats;
   showSidebarToggle: boolean;
+  username?: string | null;
+  hasSyncConflict?: boolean;
   onToggleTheme: () => void;
   onSelectView: (view: WorkspaceView) => void;
   onOpenSidebar: () => void;
   onOpenModal: (mode: 'export' | 'import') => void;
+  onOpenAccountModal: () => void;
   onOpenPhaseResources: () => void;
 }
 
@@ -35,10 +39,13 @@ export function TopNav({
   activeView,
   globalStats,
   showSidebarToggle,
+  username,
+  hasSyncConflict,
   onToggleTheme,
   onSelectView,
   onOpenSidebar,
   onOpenModal,
+  onOpenAccountModal,
   onOpenPhaseResources,
 }: TopNavProps) {
   return (
@@ -136,6 +143,27 @@ export function TopNav({
           >
             <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Import JSON</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenAccountModal}
+            className={`inline-flex items-center gap-xs px-md py-xs rounded font-label text-label-sm border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              hasSyncConflict
+                ? 'bg-amber-tint text-amber border-amber-border'
+                : username
+                ? 'bg-secondary-tint text-secondary border-secondary-border'
+                : 'bg-surface-container text-on-surface border-zinc-border hover:bg-surface-container-high'
+            }`}
+          >
+            <Cloud className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="max-w-[140px] truncate">
+              {hasSyncConflict
+                ? 'Sync Choice Needed'
+                : username
+                ? `@${username}`
+                : 'Local • Sign In'}
+            </span>
           </button>
 
           <button

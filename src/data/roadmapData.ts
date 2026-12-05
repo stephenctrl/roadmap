@@ -12,6 +12,8 @@ import type {
 } from '../types/roadmap';
 
 export const STORAGE_KEY = 'sentinel_roadmap_v8_state_r3';
+export const LOCAL_UPDATED_AT_KEY = 'sentinel_roadmap_v8_local_updated_at';
+export const LAST_SYNCED_USER_KEY = 'sentinel_roadmap_v8_last_synced_user';
 
 function makeLab(
   id: string,
@@ -3597,17 +3599,106 @@ export function createInitialState(): RoadmapState {
   };
 }
 
+export function mergeRoadmapState(
+  parsed: Partial<RoadmapState> | null | undefined
+): RoadmapState {
+  const base = createInitialState();
+  if (!parsed || typeof parsed !== 'object') {
+    return base;
+  }
+
+  return {
+    ...base,
+    ...parsed,
+    phases:
+      Array.isArray(parsed.phases) && parsed.phases.length >= 9
+        ? parsed.phases
+        : base.phases,
+    noAiPassed: { ...base.noAiPassed, ...(parsed.noAiPassed ?? {}) },
+    securityVerified: { ...base.securityVerified, ...(parsed.securityVerified ?? {}) },
+    hoursLogged: { ...base.hoursLogged, ...(parsed.hoursLogged ?? {}) },
+    aimlStatuses: { ...base.aimlStatuses, ...(parsed.aimlStatuses ?? {}) },
+    prChecklist: { ...base.prChecklist, ...(parsed.prChecklist ?? {}) },
+    portfolioDone: { ...base.portfolioDone, ...(parsed.portfolioDone ?? {}) },
+    cutStepsEnabled: { ...base.cutStepsEnabled, ...(parsed.cutStepsEnabled ?? {}) },
+    studyLogs: Array.isArray(parsed.studyLogs) ? parsed.studyLogs : base.studyLogs,
+    aiLogs: Array.isArray(parsed.aiLogs) ? parsed.aiLogs : base.aiLogs,
+    gauntlets: Array.isArray(parsed.gauntlets) ? parsed.gauntlets : base.gauntlets,
+    transferScores: { ...base.transferScores, ...(parsed.transferScores ?? {}) },
+    next7DaysDone: { ...base.next7DaysDone, ...(parsed.next7DaysDone ?? {}) },
+    securityRulesDone: { ...base.securityRulesDone, ...(parsed.securityRulesDone ?? {}) },
+    definitionOfDone: { ...base.definitionOfDone, ...(parsed.definitionOfDone ?? {}) },
+    readinessDone: { ...base.readinessDone, ...(parsed.readinessDone ?? {}) },
+    openNotes: { ...base.openNotes, ...(parsed.openNotes ?? {}) },
+    openLabs: { ...base.openLabs, ...(parsed.openLabs ?? {}) },
+  };
+}
+
+export function hasLocalProgress(state: RoadmapState): boolean {
+  const base = createInitialState();
+
+  for (let i = 0; i < state.phases.length; i += 1) {
+    const phase = state.phases[i];
+    const basePhase = base.phases.find((p) => p.id === phase.id);
+    if (
+      phase.concepts.some((c) => c.status !== 'not_started') ||
+      phase.labs.some(
+        (l) =>
+          l.status !== 'not_started' ||
+          Boolean(
+            l.question ||
+              l.prediction ||
+              l.experiment ||
+              l.result ||
+              l.surprised ||
+              l.threeSentences
+          )
+      ) ||
+      phase.milestones.some(
+        (m) => m.status !== 'not_started' || Boolean(m.note)
+      ) ||
+      phase.explainPrompts.some((x) => x.explained) ||
+      phase.evidence.some((e) => e.done)
+    ) {
+      return true;
+    }
+    if (basePhase && phase.resources.length !== basePhase.resources.length) {
+      return true;
+    }
+  }
+
+  const hasTruthy = (record: Record<string, boolean>) =>
+    Object.values(record).some(Boolean);
+
+  if (
+    hasTruthy(state.noAiPassed) ||
+    hasTruthy(state.securityVerified) ||
+    Object.values(state.hoursLogged).some((h) => Number(h) > 0) ||
+    Object.values(state.aimlStatuses).some((s) => s !== 'Not Started') ||
+    hasTruthy(state.prChecklist) ||
+    hasTruthy(state.portfolioDone) ||
+    hasTruthy(state.cutStepsEnabled) ||
+    hasTruthy(state.next7DaysDone) ||
+    hasTruthy(state.securityRulesDone) ||
+    hasTruthy(state.definitionOfDone) ||
+    hasTruthy(state.readinessDone) ||
+    state.studyLogs.length > 0 ||
+    state.aiLogs.length > 0 ||
+    state.gauntlets.length > 0 ||
+    Object.keys(state.transferScores).length > 0
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
 export function loadRoadmapState(): RoadmapState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<RoadmapState>;
-      if (parsed && Array.isArray(parsed.phases) && parsed.phases.length >= 9) {
-        return {
-          ...createInitialState(),
-          ...parsed,
-        };
-      }
+      return mergeRoadmapState(parsed);
     }
   } catch {
     // Ignore parse errors
