@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel SWE Roadmap v8",
+  "description": "Interactive Backend and Full-Stack Software Engineering Roadmap built around the Sentinel observability and earned-autonomy project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

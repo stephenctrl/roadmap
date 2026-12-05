@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-zinc-ground: #09090B;
+  --color-zinc-ground-soft: rgba(9, 9, 11, 0.6);
+  --color-zinc-ground-overlay: rgba(9, 9, 11, 0.8);
+  --color-zinc-border: #27272A;
+  --color-zinc-highlight: #D4D4D8;
+  --color-surface: #111114;
+  --color-surface-container-lowest: #09090B;
+  --color-surface-container-low: #141417;
+  --color-surface-container: #18181B;
+  --color-surface-container-high: #222226;
+  --color-surface-container-highest: #2E2E33;
+  --color-on-surface: #F4F4F5;
+  --color-on-surface-variant: #A1A1AA;
+  --color-outline: #71717A;
+  --color-primary: #C3C0FF;
+  --color-on-primary: #1D00A5;
+  --color-primary-container: #4F46E5;
+  --color-on-primary-container: #FFFFFF;
+  --color-primary-tint: rgba(79, 70, 229, 0.2);
+  --color-primary-tint-subtle: rgba(79, 70, 229, 0.14);
+  --color-primary-border: rgba(129, 140, 248, 0.35);
+  --color-violet-accent: #C4B5FD;
+  --color-violet-tint: rgba(139, 92, 246, 0.18);
+  --color-violet-border: rgba(167, 139, 250, 0.35);
+  --color-secondary: #4EDEA3;
+  --color-on-secondary: #003824;
+  --color-secondary-container: #064E3B;
+  --color-secondary-tint: rgba(6, 78, 59, 0.4);
+  --color-secondary-tint-soft: rgba(6, 78, 59, 0.22);
+  --color-on-secondary-container: #6EE7B7;
+  --color-secondary-border: rgba(78, 222, 163, 0.35);
+  --color-amber: #FFB95F;
+  --color-on-amber: #472A00;
+  --color-amber-container: #451A03;
+  --color-amber-tint: rgba(69, 26, 3, 0.35);
+  --color-amber-tint-soft: rgba(69, 26, 3, 0.24);
+  --color-on-amber-container: #FDE68A;
+  --color-amber-border: rgba(217, 119, 6, 0.45);
+  --color-error: #FDA4AF;
+  --color-on-error: #690005;
+  --color-error-container: #7F1D1D;
+  --color-error-tint: rgba(136, 19, 55, 0.28);
+  --color-error-tint-soft: rgba(136, 19, 55, 0.16);
+  --color-on-error-container: #FECACA;
+  --color-error-border: rgba(159, 18, 57, 0.55);
+}
+
+html.light-theme {
+  --color-zinc-ground: #FAFAFA;
+  --color-zinc-ground-soft: rgba(244, 244, 245, 0.75);
+  --color-zinc-ground-overlay: rgba(250, 250, 250, 0.85);
+  --color-zinc-border: #E4E4E7;
+  --color-zinc-highlight: #3F3F46;
+  --color-surface: #FFFFFF;
+  --color-surface-container-lowest: #FAFAFA;
+  --color-surface-container-low: #F4F4F5;
+  --color-surface-container: #F4F4F5;
+  --color-surface-container-high: #E4E4E7;
+  --color-surface-container-highest: #D4D4D8;
+  --color-on-surface: #09090B;
+  --color-on-surface-variant: #52525B;
+  --color-outline: #71717A;
+  --color-primary: #4338CA;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #4F46E5;
+  --color-on-primary-container: #FFFFFF;
+  --color-primary-tint: #E0E7FF;
+  --color-primary-tint-subtle: #EEF2FF;
+  --color-primary-border: rgba(67, 56, 202, 0.35);
+  --color-violet-accent: #6D28D9;
+  --color-violet-tint: #EDE9FE;
+  --color-violet-border: rgba(109, 40, 217, 0.35);
+  --color-secondary: #047857;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #D1FAE5;
+  --color-secondary-tint: #D1FAE5;
+  --color-secondary-tint-soft: #ECFDF5;
+  --color-on-secondary-container: #065F46;
+  --color-secondary-border: rgba(4, 120, 87, 0.35);
+  --color-amber: #B45309;
+  --color-on-amber: #FFFFFF;
+  --color-amber-container: #FEF3C7;
+  --color-amber-tint: #FEF3C7;
+  --color-amber-tint-soft: #FFFBEB;
+  --color-on-amber-container: #92400E;
+  --color-amber-border: rgba(180, 83, 9, 0.35);
+  --color-error: #BE123C;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFE4E6;
+  --color-error-tint: #FFE4E6;
+  --color-error-tint-soft: #FFF1F2;
+  --color-on-error-container: #9F1239;
+  --color-error-border: rgba(190, 18, 60, 0.35);
+}
+
+@theme {
+  --color-zinc-ground: var(--color-zinc-ground);
+  --color-zinc-ground-soft: var(--color-zinc-ground-soft);
+  --color-zinc-ground-overlay: var(--color-zinc-ground-overlay);
+  --color-zinc-border: var(--color-zinc-border);
+  --color-zinc-highlight: var(--color-zinc-highlight);
+  --color-surface: var(--color-surface);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-outline: var(--color-outline);
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+  --color-primary-tint: var(--color-primary-tint);
+  --color-primary-tint-subtle: var(--color-primary-tint-subtle);
+  --color-primary-border: var(--color-primary-border);
+  --color-violet-accent: var(--color-violet-accent);
+  --color-violet-tint: var(--color-violet-tint);
+  --color-violet-border: var(--color-violet-border);
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-secondary-tint: var(--color-secondary-tint);
+  --color-secondary-tint-soft: var(--color-secondary-tint-soft);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+  --color-secondary-border: var(--color-secondary-border);
+  --color-amber: var(--color-amber);
+  --color-on-amber: var(--color-on-amber);
+  --color-amber-container: var(--color-amber-container);
+  --color-amber-tint: var(--color-amber-tint);
+  --color-amber-tint-soft: var(--color-amber-tint-soft);
+  --color-on-amber-container: var(--color-on-amber-container);
+  --color-amber-border: var(--color-amber-border);
+  --color-error: var(--color-error);
+  --color-on-error: var(--color-on-error);
+  --color-error-container: var(--color-error-container);
+  --color-error-tint: var(--color-error-tint);
+  --color-error-tint-soft: var(--color-error-tint-soft);
+  --color-on-error-container: var(--color-on-error-container);
+  --color-error-border: var(--color-error-border);
+
+  --font-display: "Mulish", sans-serif;
+  --font-headline: "Mulish", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --text-display-md: 2rem;
+  --text-display-md--line-height: 2.5rem;
+  --text-display-md--letter-spacing: -0.5px;
+  --text-display-md--font-weight: 700;
+
+  --text-headline-lg: 1.5rem;
+  --text-headline-lg--line-height: 2rem;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 1.125rem;
+  --text-headline-md--line-height: 1.625rem;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 0.9375rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.375rem;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.8125rem;
+  --text-label-lg--line-height: 1.125rem;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.1px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 0.8125rem;
+  --text-mono-md--line-height: 1.125rem;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-xs: 0.6875rem;
+  --text-mono-xs--line-height: 1rem;
+  --text-mono-xs--letter-spacing: 0.3px;
+  --text-mono-xs--font-weight: 500;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

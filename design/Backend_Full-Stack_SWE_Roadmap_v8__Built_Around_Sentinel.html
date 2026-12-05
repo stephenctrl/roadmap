@@ -1,0 +1,2382 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backend/Full-Stack SWE Roadmap v8: Built Around Sentinel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f06a8e355b8e71e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'zinc-ground': '#09090B',
+        'zinc-border': '#27272A',
+        'surface': '#111114',
+        'surface-container-lowest': '#09090B',
+        'surface-container-low': '#141417',
+        'surface-container': '#18181B',
+        'surface-container-high': '#222226',
+        'surface-container-highest': '#2E2E33',
+        'on-surface': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#71717A',
+        'outline-variant': '#27272A',
+        'primary': '#C3C0FF',
+        'on-primary': '#1D00A5',
+        'primary-container': '#4F46E5',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#4EDEA3',
+        'on-secondary': '#003824',
+        'secondary-container': '#064E3B',
+        'on-secondary-container': '#6EE7B7',
+        'amber': '#FFB95F',
+        'on-amber': '#472A00',
+        'amber-container': '#451A03',
+        'on-amber-container': '#FDE68A',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Light Mode Overrides (toggled via html.light-theme) */
+    html.light-theme,
+    html.light-theme body {
+      background-color: #FAFAFA !important;
+      color: #09090B !important;
+    }
+    html.light-theme .bg-zinc-ground { background-color: #FAFAFA !important; }
+    html.light-theme .bg-zinc-ground\/60 { background-color: rgba(244, 244, 245, 0.7) !important; }
+    html.light-theme .bg-zinc-ground\/80 { background-color: rgba(250, 250, 250, 0.85) !important; }
+    html.light-theme .bg-surface { background-color: #FFFFFF !important; }
+    html.light-theme .bg-surface-container-lowest { background-color: #FAFAFA !important; }
+    html.light-theme .bg-surface-container-low { background-color: #F4F4F5 !important; }
+    html.light-theme .bg-surface-container { background-color: #F4F4F5 !important; }
+    html.light-theme .bg-surface-container-high { background-color: #E4E4E7 !important; }
+    html.light-theme .bg-surface-container-highest { background-color: #D4D4D8 !important; }
+    html.light-theme .border-zinc-border { border-color: #E4E4E7 !important; }
+    html.light-theme .divide-zinc-border > :not([hidden]) ~ :not([hidden]) { border-color: #E4E4E7 !important; }
+    html.light-theme .text-on-surface { color: #09090B !important; }
+    html.light-theme .text-on-surface-variant { color: #52525B !important; }
+    html.light-theme .text-primary { color: #4338CA !important; }
+    html.light-theme .text-secondary { color: #047857 !important; }
+    html.light-theme .text-amber { color: #B45309 !important; }
+    html.light-theme .text-error { color: #B91C1C !important; }
+    html.light-theme .bg-secondary-container { background-color: #D1FAE5 !important; }
+    html.light-theme .bg-secondary-container\/40 { background-color: #D1FAE5 !important; }
+    html.light-theme .text-on-secondary-container { color: #065F46 !important; }
+    html.light-theme .bg-amber-container\/40 { background-color: #FEF3C7 !important; }
+    html.light-theme .bg-error-container\/30 { background-color: #FEE2E2 !important; }
+    html.light-theme .bg-primary-container\/20 { background-color: #E0E7FF !important; }
+    html.light-theme .bg-primary-container\/15 { background-color: #E0E7FF !important; }
+    html.light-theme .border-primary\/30 { border-color: rgba(67, 56, 202, 0.35) !important; }
+    html.light-theme .border-secondary\/30 { border-color: rgba(4, 120, 87, 0.35) !important; }
+    html.light-theme .border-amber\/30 { border-color: rgba(180, 83, 9, 0.35) !important; }
+    html.light-theme .border-error\/30 { border-color: rgba(185, 28, 28, 0.35) !important; }
+    html.light-theme .hover\:bg-surface-container:hover { background-color: #F4F4F5 !important; }
+    html.light-theme .hover\:bg-surface-container-low:hover { background-color: #F4F4F5 !important; }
+    html.light-theme .hover\:bg-surface-container-high:hover { background-color: #E4E4E7 !important; }
+  </style>
+</head>
+<body class="bg-zinc-ground text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div id="app-root" class="min-h-screen flex flex-col bg-zinc-ground text-on-surface">
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-zinc-border">
+      <div class="px-lg lg:px-xl py-sm flex flex-wrap items-center justify-between gap-md">
+
+        <!-- Left: Mobile Sidebar Toggle + Brand Title & Version Badge -->
+        <div class="flex items-center gap-md min-w-0">
+          <button id="btn-open-sidebar" type="button" aria-label="Open phases navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container text-on-surface-variant border border-zinc-border hover:text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary-container/20 border border-primary/30 text-primary shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">radar</span>
+            </span>
+            <div class="flex flex-wrap items-center gap-sm min-w-0">
+              <h1 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">
+                Backend/Full-Stack SWE Roadmap v8: Built Around Sentinel
+              </h1>
+              <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container border border-zinc-border font-mono text-mono-xs text-on-surface-variant shrink-0" data-design-text-token="mono-xs">
+                v8 • Sentinel • Python + TS + AWS
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Quick-Switch Workspace Tabs -->
+        <nav aria-label="Workspace sections" class="order-3 lg:order-2 w-full lg:w-auto overflow-x-auto">
+          <div role="tablist" aria-label="Workspace views" class="inline-flex items-center gap-xs p-xs rounded-md bg-zinc-ground border border-zinc-border">
+            <button role="tab" data-view-tab="phases" aria-selected="true" class="view-tab-btn px-md py-xs rounded font-label text-label-sm bg-surface-container-high text-on-surface border border-zinc-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-sm">Roadmap Phases</span>
+            </button>
+            <button role="tab" data-view-tab="diagram" aria-selected="false" class="view-tab-btn px-md py-xs rounded font-label text-label-sm text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-sm">Roadmap Diagram</span>
+            </button>
+            <button role="tab" data-view-tab="aiml" aria-selected="false" class="view-tab-btn px-md py-xs rounded font-label text-label-sm text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-sm">AI &amp; ML Features</span>
+            </button>
+            <button role="tab" data-view-tab="security" aria-selected="false" class="view-tab-btn px-md py-xs rounded font-label text-label-sm text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-sm">Security Thread</span>
+            </button>
+            <button role="tab" data-view-tab="portfolio" aria-selected="false" class="view-tab-btn px-md py-xs rounded font-label text-label-sm text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-sm">Portfolio &amp; Cut Order</span>
+            </button>
+            <button role="tab" data-view-tab="logs" aria-selected="false" class="view-tab-btn px-md py-xs rounded font-label text-label-sm text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-sm">Logs &amp; Rubrics</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Right: Theme Toggle + Export / Import JSON + Link Resource -->
+        <div class="order-2 lg:order-3 flex items-center gap-sm">
+          <button id="btn-theme-toggle" type="button" aria-label="Toggle light or dark mode" title="Toggle Light / Dark Mode" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container text-on-surface-variant border border-zinc-border hover:text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-[17px]" aria-hidden="true">light_mode</span>
+          </button>
+          <button id="btn-export-json" type="button" class="hidden sm:inline-flex items-center gap-xs px-md py-xs rounded bg-surface-container text-on-surface font-label text-label-sm border border-zinc-border hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">data_object</span>
+            <span data-design-text-token="label-sm">Export JSON</span>
+          </button>
+          <button id="btn-import-json" type="button" class="hidden sm:inline-flex items-center gap-xs px-md py-xs rounded bg-surface-container text-on-surface font-label text-label-sm border border-zinc-border hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-sm">Import JSON</span>
+          </button>
+          <button id="btn-add-resource-top" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm border border-primary/30 hover:bg-primary-container/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_link</span>
+            <span data-design-text-token="label-sm">+ Link Resource</span>
+          </button>
+          <button id="btn-open-resources" type="button" aria-label="Open linked resources panel" class="xl:hidden inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container text-on-surface-variant border border-zinc-border hover:text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmarks</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Progress Telemetry Strip -->
+      <div class="px-lg lg:px-xl py-xs bg-zinc-ground border-t border-zinc-border flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md flex-1 min-w-[240px]">
+          <span class="font-mono text-mono-xs text-on-surface-variant uppercase tracking-wider shrink-0" data-design-text-token="mono-xs">
+            Overall Progress
+          </span>
+          <div class="flex-1 max-w-md h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+            <div id="global-progress-bar" class="h-full rounded-full bg-secondary transition-all duration-surface-enter" style="width: 14%;"></div>
+          </div>
+          <span id="global-progress-pct" class="font-mono text-mono-xs text-secondary tabular-nums shrink-0" data-design-text-token="mono-xs">
+            14%
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md font-mono text-mono-xs text-on-surface-variant tabular-nums">
+          <div class="flex items-center gap-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span id="global-items-count" data-design-text-token="mono-xs">18 / 128 items</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <span id="global-hours-logged" data-design-text-token="mono-xs">92 / 540–840 hrs (45–61 wks)</span>
+          </div>
+          <span class="px-sm py-0.5 rounded-sm bg-surface-container border border-zinc-border text-amber" data-design-text-token="mono-xs">
+            38–50 wks w/ Cut Order
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN SHELL: Left Sidebar + Workspace -->
+    <div class="flex-1 flex relative">
+
+      <!-- Mobile Sidebar Backdrop -->
+      <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-zinc-ground/80 lg:hidden"></div>
+
+      <!-- 2. LEFT SIDEBAR (Phase Navigation Stepper) -->
+      <aside id="phase-sidebar" aria-label="Roadmap Phases" class="fixed lg:static inset-y-0 left-0 z-50 w-72 shrink-0 bg-surface border-r border-zinc-border flex flex-col min-h-screen -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+        <div class="px-lg py-md border-b border-zinc-border flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <span class="font-mono text-mono-xs text-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-xs">
+              Sentinel Stepper
+            </span>
+            <span class="px-xs py-0.5 rounded-sm bg-surface-container border border-zinc-border font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">
+              Phases 0–8
+            </span>
+          </div>
+          <button id="btn-close-sidebar" type="button" aria-label="Close phases navigation" class="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav id="phase-nav-list" class="flex-1 p-sm flex flex-col gap-xs overflow-y-auto" aria-label="Phases 0 to 8 and Ongoing Track">
+          <!-- Populated dynamically by JS -->
+        </nav>
+
+        <div class="p-md border-t border-zinc-border bg-zinc-ground/60">
+          <div class="flex items-center justify-between text-label-sm text-on-surface-variant mb-xs">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">6-Part Learning Loop</span>
+            <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">10–15 hrs/wk</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Concepts → No-AI Labs → Build Sentinel → Explain-It → Evidence → 7–14d Transfer
+          </p>
+        </div>
+      </aside>
+
+      <!-- 3. MAIN CONTENT WORKSPACE -->
+      <main id="main-workspace" class="flex-1 min-w-0 p-lg lg:p-xl">
+
+        <!-- VIEW 1: ROADMAP PHASES (Split 2-Column View) -->
+        <div id="view-phases" class="workspace-view flex flex-col gap-xl">
+
+          <!-- Phase Header Card -->
+          <section id="phase-header-card" class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-lg">
+            <!-- Populated dynamically by JS -->
+          </section>
+
+          <!-- Split 2-Column Grid: 6-Part Learning Loop (Left/Center) + Granular Linked Resources & Security (Right) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-xl items-start">
+
+            <!-- Left/Center Column (7 cols on xl): 6-Part Learning Loop -->
+            <div class="xl:col-span-7 flex flex-col gap-lg min-w-0">
+
+              <!-- a) Concepts to Learn (CORE) -->
+              <section id="section-concepts" class="loop-section rounded-md bg-surface border border-zinc-border overflow-hidden">
+                <!-- Populated dynamically -->
+              </section>
+
+              <!-- b) Concept Labs (No AI) -->
+              <section id="section-labs" class="loop-section rounded-md bg-surface border border-zinc-border overflow-hidden">
+                <!-- Populated dynamically -->
+              </section>
+
+              <!-- c) Build Sentinel (Milestones) -->
+              <section id="section-milestones" class="loop-section rounded-md bg-surface border border-zinc-border overflow-hidden">
+                <!-- Populated dynamically -->
+              </section>
+
+              <!-- d) Explain-It Checkpoint (Aloud, No Notes) -->
+              <section id="section-explain" class="loop-section rounded-md bg-surface border border-zinc-border overflow-hidden">
+                <!-- Populated dynamically -->
+              </section>
+
+              <!-- e) Finish Line (Evidence Required) -->
+              <section id="section-evidence" class="loop-section rounded-md bg-surface border border-zinc-border overflow-hidden">
+                <!-- Populated dynamically -->
+              </section>
+
+              <!-- f) No-AI Transfer Check (7–14 Days Later) -->
+              <section id="no-ai-check-card" class="loop-section rounded-md bg-surface-container border border-zinc-border p-xl flex flex-col gap-md">
+                <!-- Populated dynamically -->
+              </section>
+
+            </div>
+
+            <!-- Right Column (5 cols on xl) / Mobile Slide-Over Drawer: Granular Linked Resources & Security Panel -->
+            <div id="resource-backdrop" class="hidden fixed inset-0 z-40 bg-zinc-ground/80 xl:hidden"></div>
+            <aside id="resource-panel" aria-label="Granular Linked Resources and Phase Security" class="fixed xl:static inset-y-0 right-0 z-50 w-80 sm:w-96 xl:w-auto xl:col-span-5 bg-zinc-ground xl:bg-transparent border-l xl:border-l-0 border-zinc-border p-lg xl:p-0 flex flex-col gap-lg overflow-y-auto translate-x-full xl:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+              <div class="xl:hidden flex items-center justify-between pb-sm border-b border-zinc-border">
+                <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Resources &amp; Security</span>
+                <button id="btn-close-resources" type="button" aria-label="Close resources panel" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+
+              <!-- Phase Security & SECURITY.md Evidence Mini-Card -->
+              <section id="phase-security-card" class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-md">
+                <!-- Populated dynamically -->
+              </section>
+
+              <!-- Linked Resources Card -->
+              <section class="rounded-md bg-surface border border-zinc-border overflow-hidden flex flex-col">
+                <header class="px-xl py-md border-b border-zinc-border bg-surface-container-low flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm min-w-0">
+                    <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">link</span>
+                    <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Linked Resources</h2>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button id="btn-clear-res-filter" type="button" class="hidden px-sm py-0.5 rounded-sm bg-primary-container/20 border border-primary/30 font-mono text-mono-xs text-primary">
+                      Show All
+                    </button>
+                    <span id="resources-count-badge" class="px-sm py-xs rounded-sm bg-surface-container border border-zinc-border font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0</span>
+                  </div>
+                </header>
+
+                <div id="resource-filter-banner" class="hidden px-xl py-sm bg-primary-container/15 border-b border-zinc-border flex items-center justify-between gap-sm">
+                  <span id="resource-filter-label" class="font-mono text-mono-xs text-primary truncate">Filtered to item</span>
+                </div>
+
+                <div id="linked-resources-list" class="divide-y divide-zinc-border">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <!-- Inline + Link Resource to Selected Point Form -->
+                <form id="form-link-resource" class="p-xl bg-surface-container-low border-t border-zinc-border flex flex-col gap-md">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-label text-label-lg text-on-surface flex items-center gap-xs" data-design-text-token="label-lg">
+                      <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">add_link</span>
+                      <span>+ Link Resource to Selected Point</span>
+                    </h3>
+                    <span id="resource-form-mode-label" class="hidden font-mono text-mono-xs text-amber" data-design-text-token="mono-xs">Editing</span>
+                  </div>
+
+                  <input type="hidden" id="res-edit-id" value>
+
+                  <div class="flex flex-col gap-xs">
+                    <label for="res-title" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Title</label>
+                    <input id="res-title" type="text" required placeholder="e.g., ONNX Runtime Python Inference Docs" class="w-full px-md py-sm rounded bg-zinc-ground border border-zinc-border text-on-surface font-body text-body-sm placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+
+                  <div class="flex flex-col gap-xs">
+                    <label for="res-url" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">URL</label>
+                    <input id="res-url" type="url" required placeholder="https://onnxruntime.ai/docs/" class="w-full px-md py-sm rounded bg-zinc-ground border border-zinc-border text-on-surface font-mono text-mono-xs placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                    <div class="flex flex-col gap-xs">
+                      <label for="res-target" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target Phase Item</label>
+                      <select id="res-target" class="w-full px-md py-sm rounded bg-zinc-ground border border-zinc-border text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                        <!-- Populated dynamically -->
+                      </select>
+                    </div>
+                    <div class="flex flex-col gap-xs">
+                      <label for="res-tag" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Category Tag</label>
+                      <select id="res-tag" class="w-full px-md py-sm rounded bg-zinc-ground border border-zinc-border text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                        <option value="Official Docs">Official Docs</option>
+                        <option value="ML/ONNX">ML/ONNX</option>
+                        <option value="Security">Security</option>
+                        <option value="Book/Guide">Book/Guide</option>
+                        <option value="Tutorial">Tutorial</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-end gap-sm pt-xs">
+                    <button id="btn-cancel-edit-resource" type="button" class="hidden px-md py-sm rounded bg-surface-container text-on-surface-variant font-label text-label-sm border border-zinc-border hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span data-design-text-token="label-sm">Cancel</span>
+                    </button>
+                    <button type="submit" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary-container text-on-primary-container font-label text-label-sm border border-primary/30 hover:bg-primary-container/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+                      <span id="btn-submit-resource-label" data-design-text-token="label-sm">Link Resource</span>
+                    </button>
+                  </div>
+                </form>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <!-- VIEW 1B: ROADMAP DIAGRAM (roadmap.sh-style visual progress tree) -->
+        <div id="view-diagram" class="workspace-view hidden flex flex-col gap-xl">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- VIEW 2: AI & ML FEATURES -->
+        <div id="view-aiml" class="workspace-view hidden flex flex-col gap-xl">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- VIEW 3: SECURITY THREAD -->
+        <div id="view-security" class="workspace-view hidden flex flex-col gap-xl">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- VIEW 4: PORTFOLIO & CUT ORDER -->
+        <div id="view-portfolio" class="workspace-view hidden flex flex-col gap-xl">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- VIEW 5: LOGS & RUBRICS -->
+        <div id="view-logs" class="workspace-view hidden flex flex-col gap-xl">
+          <!-- Populated dynamically -->
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Export / Import JSON -->
+  <div id="json-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-lg bg-zinc-ground/80">
+    <div role="dialog" aria-modal="true" aria-labelledby="json-modal-title" class="w-full max-w-2xl rounded-md bg-surface border border-zinc-border overflow-hidden flex flex-col">
+      <header class="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between">
+        <h2 id="json-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Export Progress JSON</h2>
+        <button id="btn-close-modal" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="p-xl flex flex-col gap-md">
+        <p id="json-modal-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Copy your Sentinel v8 roadmap progress, concept lab predictions, and linked resources below.
+        </p>
+        <textarea id="json-modal-textarea" rows="12" class="w-full p-md rounded bg-zinc-ground border border-zinc-border font-mono text-mono-xs text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+        <p id="json-modal-feedback" class="hidden font-mono text-mono-xs text-secondary" data-design-text-token="mono-xs"></p>
+      </div>
+      <footer class="px-xl py-md border-t border-zinc-border bg-surface-container-low flex items-center justify-end gap-sm">
+        <button id="btn-modal-cancel" type="button" class="px-md py-sm rounded bg-surface-container text-on-surface font-label text-label-sm border border-zinc-border hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm">Close</span>
+        </button>
+        <button id="btn-modal-action" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary-container text-on-primary-container font-label text-label-sm border border-primary/30 hover:bg-primary-container/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+          <span id="btn-modal-action-label" data-design-text-token="label-sm">Copy JSON</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'sentinel_roadmap_v8_state';
+
+      const PHASES_V8 = [
+        {
+          id: 'phase-0',
+          number: '00',
+          shortTitle: 'Setup, Market Scan & Validation',
+          title: 'Phase 0: Setup, Scan the Market & Validate the Problem',
+          duration: '1.5–2 wks',
+          targetHours: 24,
+          aiMode: 'Guided',
+          aiModeVariant: 'primary',
+          aiModeRules: 'Guided only. Use AI to explain unfamiliar tooling after you write down the exact error and what you tried.',
+          outcome: 'A working environment, evidence of what employers want (30–50 postings), and 5 problem-validation interviews.',
+          securityDeliverable: {
+            title: '2FA, SSH Keys & Secret-Scanning CI Gate',
+            practice: '2FA everywhere, SSH keys, secrets out of Git, gitleaks pre-commit, Dependabot, pip-audit.',
+            evidence: 'CI fails on a planted fake secret on a test branch.'
+          },
+          noAiCheck: 'From a clean folder, recreate a Python project, a passing test, and a PostgreSQL database connection.',
+          concepts: [
+            { id: 'p0-c1', title: 'Git and GitHub workflow; Python tooling (uv, venvs, pytest, Ruff, pyright/mypy); psql', done: true },
+            { id: 'p0-c2', title: 'Linux basics: processes, ports, signals, exit codes, reading logs', done: true },
+            { id: 'p0-c3', title: 'Containers vs virtual machines, and what Docker actually does', done: true },
+            { id: 'p0-c4', title: 'Security hygiene: 2FA, SSH keys, secrets out of Git, gitleaks, Dependabot, pip-audit', done: true },
+            { id: 'p0-c5', title: 'What an incident is, and how bugs, outages, and incidents differ', done: false }
+          ],
+          labs: [
+            { id: 'p0-lab1', title: 'Start a process, find its PID and port, stop it with a signal, and read its exit code', done: true, prediction: 'SIGTERM returns 143; SIGKILL returns 137.', result: 'Confirmed exit codes via echo $?.' },
+            { id: 'p0-lab2', title: 'Write a script that tails a log file and counts ERROR lines per minute (logs -> metric)', done: true, prediction: '', result: '' },
+            { id: 'p0-lab3', title: 'Run Postgres in Docker, connect with psql, and create and query a table', done: false, prediction: '', result: '' },
+            { id: 'p0-lab4', title: 'Read 3 public postmortems: log trigger, detection, impact, fix, and earlier monitoring', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'p0-m1', title: 'Create the sentinel repo with a README and a five-sentence problem statement', priority: 'CORE', done: true, note: 'Repo initialized with MIT license and problem statement.' },
+            { id: 'p0-m2', title: 'Do 5 Python exercises and 5 SQL queries with no AI to find your weaknesses', priority: 'CORE', done: true, note: '' },
+            { id: 'p0-m3', title: 'Set up pytest, Ruff, and gitleaks in GitHub Actions; plant a fake secret on a test branch and confirm CI fails', priority: 'CORE', done: true, note: '' },
+            { id: 'p0-m4', title: 'Market scan: manually record 30–50 junior/internship/OJT postings and write a 1-page summary', priority: 'APPLIED', done: false, note: '' },
+            { id: 'p0-m5', title: 'Problem validation: interview 5 people who run something that can break; write 1-page findings', priority: 'APPLIED', done: false, note: '' },
+            { id: 'p0-m6', title: 'Draft an AGENTS.md stub (how to run tests, code style, off-limits areas)', priority: 'APPLIED', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'p0-x1', prompt: 'What is the difference between a process and a container?', explained: true },
+            { id: 'p0-x2', prompt: 'What does exit code 0 mean, and what does a non-zero code tell you?', explained: true },
+            { id: 'p0-x3', prompt: 'Why must secrets never be committed, even to a private repo?', explained: false },
+            { id: 'p0-x4', prompt: 'What is the difference between a bug, an outage, and an incident?', explained: false },
+            { id: 'p0-x5', prompt: 'What does a passing CI run prove, and what does it not prove?', explained: false }
+          ],
+          evidence: [
+            { id: 'p0-e1', title: 'Python and SQL diagnostics saved with mistakes explained', done: true },
+            { id: 'p0-e2', title: 'Fresh clone installs; tests, linting, and secret scanning run in CI', done: true },
+            { id: 'p0-e3', title: 'Market-scan summary and interview findings are in the repo', done: false },
+            { id: 'p0-e4', title: 'A sustainable weekly schedule (10–15 hrs/wk)', done: true }
+          ],
+          resources: [
+            { id: 'p0-r1', title: 'Python Official Tutorial', url: 'https://docs.python.org/3/tutorial/', tag: 'Official Docs', targetId: 'p0-c1' },
+            { id: 'p0-r2', title: 'Google SRE Book (Postmortem & Monitoring)', url: 'https://sre.google/sre-book/table-of-contents/', tag: 'Book/Guide', targetId: 'p0-lab4' },
+            { id: 'p0-r3', title: 'PGExercises', url: 'https://pgexercises.com/', tag: 'Tutorial', targetId: 'p0-m2' },
+            { id: 'p0-r4', title: 'uv & Ruff Documentation', url: 'https://docs.astral.sh/uv/', tag: 'Official Docs', targetId: 'p0-m3' },
+            { id: 'p0-r5', title: 'Gitleaks Secret Scanner', url: 'https://github.com/gitleaks/gitleaks', tag: 'Security', targetId: 'p0-m3' }
+          ]
+        },
+        {
+          id: 'phase-1',
+          number: '01',
+          shortTitle: 'Foundations, Lab Fleet & Detection Core',
+          title: 'Phase 1: Foundations, the Lab Fleet & the Detection Core',
+          duration: '5–6 wks',
+          targetHours: 72,
+          aiMode: 'Guided',
+          aiModeVariant: 'primary',
+          aiModeRules: 'Guided only. Ask for hints and extra test cases; write the detector math yourself, then compare with an AI review.',
+          outcome: 'A small instrumented service (orders-api) you can break on purpose, pure-Python detectors evaluated against labeled faults by Week 4, and threat-model.md v1.',
+          securityDeliverable: {
+            title: 'threat-model.md v1 (Telemetry as Untrusted Input)',
+            practice: 'HTTP and TLS basics, input validation, and a threat model that treats telemetry as untrusted.',
+            evidence: 'threat-model.md v1 with at least two tested threats (including log injection & metric flooding).'
+          },
+          noAiCheck: 'Add a new detector (e.g., rate-of-change) with an eval run and a property test, without looking at the old code.',
+          concepts: [
+            { id: 'p1-c1', title: 'Python functions, dataclasses, exceptions, type hints, Pydantic, pytest, Hypothesis', done: true },
+            { id: 'p1-c2', title: 'HTTP methods & status codes, JSON, DNS, TLS, input validation', done: true },
+            { id: 'p1-c3', title: 'Metrics (counters, gauges, histograms), p99 vs mean, 4 Golden Signals, SLI/SLO/error budgets', done: false },
+            { id: 'p1-c4', title: 'Time series (windows, late/missing data, seasonality) & statistical detectors (z-score, EWMA, MAD)', done: false },
+            { id: 'p1-c5', title: 'DSA foundations: arrays, hashmaps, deques (sliding windows), heaps (top-k), ring buffers, Big-O', done: false }
+          ],
+          labs: [
+            { id: 'p1-lab1', title: 'Implement a sliding-window mean & max with a deque; benchmark against naive O(nk)', done: true, prediction: '', result: '' },
+            { id: 'p1-lab2', title: 'Simulate 10,000 request latencies with a long tail; compute p50, p95, p99 vs mean', done: false, prediction: '', result: '' },
+            { id: 'p1-lab3', title: 'Generate series with trend, daily seasonality, and spikes; run z-score & EWMA and watch false alarms', done: false, prediction: '', result: '' },
+            { id: 'p1-lab4', title: 'Write a token-bucket rate limiter and test it with simulated bursts', done: false, prediction: '', result: '' },
+            { id: 'p1-lab5', title: 'Write a Hypothesis property: detector output is identical regardless of input chunking', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'p1-m1', title: 'Fleet v0: FastAPI service (orders-api) with /health, /metrics (counters + latency histogram), and structured JSON logs', priority: 'CORE', done: true, note: '' },
+            { id: 'p1-m2', title: 'Chaos v0: fault injector script (latency, error rate, crash) whose start/stop log is ground truth', priority: 'CORE', done: false, note: '' },
+            { id: 'p1-m3', title: 'Detection core: pure functions for static threshold, z-score, EWMA, and MAD with streaming windows', priority: 'CORE', done: false, note: '' },
+            { id: 'p1-m4', title: 'Eval harness: replay recorded series with labels; compute precision, recall, time-to-detect, false alarms/day', priority: 'CORE', done: false, note: '' },
+            { id: 'p1-m5', title: 'Write 10+ example tests (NaN, empty, constant) + 3 Hypothesis properties + POST /detect endpoint', priority: 'APPLIED', done: false, note: '' },
+            { id: 'p1-m6', title: 'threat-model.md v1: assets, entry points, trust boundaries, 5 threats (log injection, metric flooding)', priority: 'CORE', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'p1-x1', prompt: 'Why does p99 matter more than the mean for users?', explained: false },
+            { id: 'p1-x2', prompt: 'What is the difference between an SLI and an SLO, and what is an error budget?', explained: false },
+            { id: 'p1-x3', prompt: 'What do precision and recall mean for an alerting system, and which hurts more at 3 a.m.?', explained: false },
+            { id: 'p1-x4', prompt: 'Why does a z-score detector fire constantly on seasonal data?', explained: false },
+            { id: 'p1-x5', prompt: 'Why is a deque better than a list for a sliding window, and why is telemetry untrusted input?', explained: false }
+          ],
+          evidence: [
+            { id: 'p1-e1', title: 'Fresh clone runs the fleet, chaos script, and tests', done: false },
+            { id: 'p1-e2', title: 'Detector eval table shows precision, recall, time-to-detect, and false alarms/day', done: false },
+            { id: 'p1-e3', title: 'DSA log holds 12+ pattern-based problems (windows, heaps, hashmaps) with retry notes', done: false },
+            { id: 'p1-e4', title: 'threat-model.md exists and at least two threats have tests', done: false }
+          ],
+          resources: [
+            { id: 'p1-r1', title: 'FastAPI Tutorial', url: 'https://fastapi.tiangolo.com/tutorial/', tag: 'Official Docs', targetId: 'p1-m1' },
+            { id: 'p1-r2', title: 'Hypothesis Property-Based Testing', url: 'https://hypothesis.readthedocs.io/', tag: 'Official Docs', targetId: 'p1-m5' },
+            { id: 'p1-r3', title: 'Prometheus Metrics Overview', url: 'https://prometheus.io/docs/', tag: 'Official Docs', targetId: 'p1-c3' },
+            { id: 'p1-r4', title: 'MIT Missing Semester', url: 'https://missing.csail.mit.edu/', tag: 'Tutorial', targetId: 'p1-c2' }
+          ]
+        },
+        {
+          id: 'phase-2',
+          number: '02',
+          shortTitle: 'Backend, SQL, Auth & Ingest',
+          title: 'Phase 2: Postgres, Auth, the Ingest API & a First Live Link',
+          duration: '8–10 wks',
+          targetHours: 110,
+          aiMode: 'Guided / Delegated',
+          aiModeVariant: 'amber',
+          aiModeRules: 'Guided for auth, migrations, and concurrency; Assisted for tests/boilerplate; Delegated only for scoped tickets outside gated areas.',
+          outcome: 'An authenticated, multi-tenant ingest and query backend on PostgreSQL with concurrency-safe incident deduplication, deployed at a public URL.',
+          securityDeliverable: {
+            title: 'Cross-Workspace Isolation (BOLA/IDOR) & Injection Suite',
+            practice: 'API-key hashing, Argon2, sessions vs JWT, BOLA/IDOR, mass assignment, SQL/log injection, OWASP API Top 10.',
+            evidence: 'Cross-workspace tests, injection payload tests, keys never logged in SECURITY.md v1.'
+          },
+          noAiCheck: 'Add an unfamiliar workspace-scoped endpoint and diagnose a failing query using only docs, SQL, and test output.',
+          concepts: [
+            { id: 'p2-c1', title: 'SQL joins, aggregates, CTEs, window functions (lag, moving averages), B-tree vs BRIN indexes, EXPLAIN ANALYZE', done: false },
+            { id: 'p2-c2', title: 'Schema design, CHECK/FK/UNIQUE constraints, Alembic migrations, SQLAlchemy 2.0 & pooling', done: false },
+            { id: 'p2-c3', title: 'API keys (hashed, scoped, rotatable), Argon2/bcrypt, sessions vs JWT, BOLA/IDOR, OWASP API Top 10', done: false },
+            { id: 'p2-c4', title: 'Idempotency, batching, rate limiting & backpressure (429 Retry-After), transactions & row/advisory locks', done: false }
+          ],
+          labs: [
+            { id: 'p2-lab1', title: 'Reproduce a lost update with two concurrent psql transactions; fix with SELECT ... FOR UPDATE and version column', done: false, prediction: '', result: '' },
+            { id: 'p2-lab2', title: 'Run EXPLAIN ANALYZE on a time-range query over ~5M rows; compare B-tree vs BRIN', done: false, prediction: '', result: '' },
+            { id: 'p2-lab3', title: 'Write a window-function query for a 5-minute moving average and lag deltas', done: false, prediction: '', result: '' },
+            { id: 'p2-lab4', title: 'Exploit IDOR on a deliberately naive endpoint you write, then fix it', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'p2-m1', title: 'Alembic schema & migrations for workspaces, users, services, api_keys, metric_points, log_events, incidents, detections, audit_log', priority: 'CORE', done: false, note: '' },
+            { id: 'p2-m2', title: 'API keys (shown once, stored hashed, scoped, rotatable) + human Argon2 session login', priority: 'CORE', done: false, note: '' },
+            { id: 'p2-m3', title: 'Idempotent ingest endpoints (/ingest/metrics, /logs, /deploys) by batch_id with 429 Retry-After & bulk inserts', priority: 'CORE', done: false, note: '' },
+            { id: 'p2-m4', title: 'Python Agent SDK (buffers, batches, retries with jitter, non-blocking) shipping fleet telemetry to Sentinel', priority: 'APPLIED', done: false, note: '' },
+            { id: 'p2-m5', title: 'Query API with window-function aggregates, keyset pagination, and parameterized metric catalog', priority: 'CORE', done: false, note: '' },
+            { id: 'p2-m6', title: 'Detection worker loop with unique dedupe_key; prove parallel runs never open duplicate incidents', priority: 'CORE', done: false, note: '' },
+            { id: 'p2-m7', title: 'Security pass (cross-workspace, SQLi, hostile logs, mass assignment, key-leak) + walking-skeleton live deploy', priority: 'CORE', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'p2-x1', prompt: 'Why must ingest be idempotent, and what is the idempotency key?', explained: false },
+            { id: 'p2-x2', prompt: 'If two detector runs try to open the same incident at once, which database feature stops the duplicate?', explained: false },
+            { id: 'p2-x3', prompt: 'Why store only a hash of an API key, and when is a BRIN index better than a B-tree?', explained: false },
+            { id: 'p2-x4', prompt: 'What does READ COMMITTED allow that SERIALIZABLE does not?', explained: false }
+          ],
+          evidence: [
+            { id: 'p2-e1', title: 'Schema & migrations work from empty DB with rollbacks', done: false },
+            { id: 'p2-e2', title: 'Cross-workspace & unauthenticated requests fail; idempotent ingest & parallel incident tests pass in CI', done: false },
+            { id: 'p2-e3', title: 'Public URL works and SECURITY.md v1 lists what you tested and fixed', done: false }
+          ],
+          resources: [
+            { id: 'p2-r1', title: 'PostgreSQL Explicit Locking', url: 'https://www.postgresql.org/docs/current/explicit-locking.html', tag: 'Official Docs', targetId: 'p2-lab1' },
+            { id: 'p2-r2', title: 'SQLAlchemy 2.0 & Alembic', url: 'https://docs.sqlalchemy.org/en/20/', tag: 'Official Docs', targetId: 'p2-m1' },
+            { id: 'p2-r3', title: 'OWASP API Security Top 10', url: 'https://owasp.org/API-Security/', tag: 'Security', targetId: 'p2-m7' },
+            { id: 'p2-r4', title: 'Designing Data-Intensive Applications', url: 'https://dataintensive.net/', tag: 'Book/Guide', targetId: 'p2-c4' }
+          ]
+        },
+        {
+          id: 'phase-3',
+          number: '03',
+          shortTitle: 'TypeScript Console + Gateway',
+          title: 'Phase 3: A TypeScript Console & a Thin Gateway',
+          duration: '4–5 wks',
+          targetHours: 54,
+          aiMode: 'Assisted',
+          aiModeVariant: 'primary',
+          aiModeRules: 'Assisted. AI may help with UI boilerplate and polish; you own request logic, types, error handling, and security-relevant rendering.',
+          outcome: 'A usable, keyboard-accessible React + TypeScript PWA console showing live health/incidents via SSE, OpenAPI typed client, Fastify + Zod gateway, and 2 real projects connected.',
+          securityDeliverable: {
+            title: 'Inert Log Rendering, CSP & OIDC PKCE',
+            practice: 'XSS, CSRF, CORS, HttpOnly/Secure/SameSite cookies, CSP, OIDC (state, nonce, PKCE), rendering untrusted logs.',
+            evidence: 'A hostile log line renders inert (proven by automated test).'
+          },
+          noAiCheck: 'Build a new view against an unfamiliar endpoint, with loading and error states, without AI.',
+          concepts: [
+            { id: 'p3-c1', title: 'TypeScript strict mode, discriminated unions for loading/error/success, React state & server caching', done: false },
+            { id: 'p3-c2', title: 'Live updates (SSE vs WebSockets vs polling) & min/max downsampling for large time-series charts', done: false },
+            { id: 'p3-c3', title: 'Browser security (CORS, HttpOnly cookies, CSRF, XSS, CSP), OIDC + PKCE, Zod, Fastify vs FastAPI', done: false }
+          ],
+          labs: [
+            { id: 'p3-lab1', title: 'Fetch data with a discriminated union (idle, loading, ok, error) and render each state', done: false, prediction: '', result: '' },
+            { id: 'p3-lab2', title: 'Build an SSE endpoint counting to 10; kill server mid-stream and watch client reconnect', done: false, prediction: '', result: '' },
+            { id: 'p3-lab3', title: 'Downsample 100,000 points to ~500 with min/max bucketing and compare charts', done: false, prediction: '', result: '' },
+            { id: 'p3-lab4', title: 'Render a log line with HTML payload using innerHTML to watch XSS fire, then fix it', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'p3-m1', title: 'React + TypeScript console: service list with health, metric charts, incident timeline, mobile-ready approval inbox', priority: 'CORE', done: false, note: '' },
+            { id: 'p3-m2', title: 'Live updates over SSE + typed API client generated from FastAPI OpenAPI schema', priority: 'CORE', done: false, note: '' },
+            { id: 'p3-m3', title: 'Incident detail page rendering untrusted logs safely with Content Security Policy + XSS test', priority: 'CORE', done: false, note: '' },
+            { id: 'p3-m4', title: 'Sign in with Google (OIDC auth code + PKCE) alongside password login', priority: 'APPLIED', done: false, note: '' },
+            { id: 'p3-m5', title: 'Fastify + Zod gateway (HttpOnly cookie, rate limit, SSE passthrough) + 2 tests + 1-page FastAPI comparison', priority: 'APPLIED', done: false, note: '' },
+            { id: 'p3-m6', title: 'Playwright tests (normal + API error flow) + Dogfood 2 real projects and log owner feedback', priority: 'CORE', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'p3-x1', prompt: 'Why not draw every point on a chart, and when would you choose SSE over WebSockets?', explained: false },
+            { id: 'p3-x2', prompt: 'What does the same-origin policy block, and what does CORS relax?', explained: false },
+            { id: 'p3-x3', prompt: 'Why store a session in an HttpOnly cookie, and why are log lines dangerous to render?', explained: false },
+            { id: 'p3-x4', prompt: 'What problem does PKCE solve?', explained: false }
+          ],
+          evidence: [
+            { id: 'p3-e1', title: 'Console works by keyboard and shows clear empty, loading, and error states', done: false },
+            { id: 'p3-e2', title: 'Playwright test passes; Python contract change breaks TS build; XSS test passes', done: false },
+            { id: 'p3-e3', title: 'Two real projects send telemetry and feedback list is in the repo', done: false }
+          ],
+          resources: [
+            { id: 'p3-r1', title: 'TypeScript Handbook', url: 'https://www.typescriptlang.org/docs/handbook/intro.html', tag: 'Official Docs', targetId: 'p3-c1' },
+            { id: 'p3-r2', title: 'Fastify & Zod Docs', url: 'https://fastify.dev/docs/latest/', tag: 'Official Docs', targetId: 'p3-m5' },
+            { id: 'p3-r3', title: 'openapi-typescript', url: 'https://openapi-ts.dev/', tag: 'Official Docs', targetId: 'p3-m2' },
+            { id: 'p3-r4', title: 'Playwright Docs', url: 'https://playwright.dev/docs/intro', tag: 'Tutorial', targetId: 'p3-m6' }
+          ]
+        },
+        {
+          id: 'phase-4',
+          number: '04',
+          shortTitle: 'AI Explainer, Evals & LLM Security',
+          title: 'Phase 4: The AI Incident Explainer, Evals & LLM Security',
+          duration: '5–6 wks',
+          targetHours: 75,
+          aiMode: 'Guided / Assisted',
+          aiModeVariant: 'primary',
+          aiModeRules: 'Assisted for plumbing, Guided for evals and security. Write your first explainer prompt yourself; do not let AI label your golden set.',
+          outcome: 'An explainer citing recorded evidence, an eval comparing it against a rules runbook matcher, 20+ hostile telemetry red-team defenses, and a 1-page eval report.',
+          securityDeliverable: {
+            title: '20+ Hostile Telemetry Red-Team Suite (OWASP LLM Top 10)',
+            practice: 'Indirect prompt injection through logs, insecure output handling, excessive agency, leakage, unbounded consumption.',
+            evidence: 'A red-team set of 20+ hostile telemetry items the system survives without triggering actions or leaking prompts.'
+          },
+          noAiCheck: 'Given 10 new incidents and a new fault type, extend the schema and eval, decide whether the model beats rules, and explain why.',
+          concepts: [
+            { id: 'p4-c1', title: 'LLM basics: messages, tokens, context windows, temperature, structured output, read-only tool calling', done: false },
+            { id: 'p4-c2', title: 'Embeddings, pgvector & RAG over past incidents/postmortems; grounding & citation validity', done: false },
+            { id: 'p4-c3', title: 'Evaluation (golden datasets, accuracy@1/@3, regression evals) & cost/latency caps', done: false },
+            { id: 'p4-c4', title: 'OWASP Top 10 for LLM Applications & PII redaction before hosted model calls', done: false }
+          ],
+          labs: [
+            { id: 'p4-lab1', title: 'Call a model with JSON schema and ambiguous input; count failures, then add validation & retry', done: false, prediction: '', result: '' },
+            { id: 'p4-lab2', title: 'Score two prompts on a 5-question golden set at temperature 0 vs 0.7; compare variance', done: false, prediction: '', result: '' },
+            { id: 'p4-lab3', title: 'Embed 20 incident summaries, query them, and find where nearest-neighbor search fails', done: false, prediction: '', result: '' },
+            { id: 'p4-lab4', title: 'Write 5 hostile log lines to hijack a naive prompt, then harden it; compute cost/1k explanations', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'p4-m1', title: 'Incident golden set: 30 seeded incidents from fleet & chaos harness (hand-labeled true cause)', priority: 'CORE', done: false, note: '' },
+            { id: 'p4-m2', title: 'Rule-based runbook matcher baseline measured on accuracy@1', priority: 'CORE', done: false, note: '' },
+            { id: 'p4-m3', title: 'Read-only tools (get_metric_window, search_logs, list_deploys, get_similar_incidents) + structured Explainer', priority: 'CORE', done: false, note: '' },
+            { id: 'p4-m4', title: 'Grounding check: reject any hypothesis citing a metric/log/deploy not in recorded data (with test)', priority: 'CORE', done: false, note: '' },
+            { id: 'p4-m5', title: 'Similar-incident retrieval with pgvector; compare accuracy with and without it', priority: 'APPLIED', done: false, note: '' },
+            { id: 'p4-m6', title: 'Red-team set of 20+ hostile telemetry items + monthly spend cap kill switch + ai_calls logging + Eval Report', priority: 'CORE', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'p4-x1', prompt: 'Why must the explainer’s tools be read-only?', explained: false },
+            { id: 'p4-x2', prompt: 'What is indirect prompt injection, and where exactly does it enter Sentinel?', explained: false },
+            { id: 'p4-x3', prompt: 'What does "grounded" mean, and how do you test it?', explained: false },
+            { id: 'p4-x4', prompt: 'Why report accuracy@3 as well as accuracy@1, and when would rules beat the model?', explained: false }
+          ],
+          evidence: [
+            { id: 'p4-e1', title: 'Eval report exists with numbers, method, baseline comparison, and limitations', done: false },
+            { id: 'p4-e2', title: 'Model errors and spend caps fallback safely; hostile telemetry cannot trigger actions or leak prompts', done: false },
+            { id: 'p4-e3', title: 'Every AI call logged in ai_calls; no real personal data sent to hosted model', done: false }
+          ],
+          resources: [
+            { id: 'p4-r1', title: 'OWASP Top 10 for LLM Applications', url: 'https://genai.owasp.org/llm-top-10/', tag: 'Security', targetId: 'p4-m6' },
+            { id: 'p4-r2', title: 'pgvector Extension', url: 'https://github.com/pgvector/pgvector', tag: 'Official Docs', targetId: 'p4-m5' },
+            { id: 'p4-r3', title: 'Anthropic Structured Outputs', url: 'https://docs.claude.com', tag: 'Official Docs', targetId: 'p4-m3' },
+            { id: 'p4-r4', title: 'Ollama Local Models', url: 'https://ollama.com/', tag: 'Tutorial', targetId: 'p4-c1' }
+          ]
+        },
+        {
+          id: 'phase-5',
+          number: '05',
+          shortTitle: 'Machine Learning Track & ONNX',
+          title: 'Phase 5: The Machine Learning Track',
+          duration: '4–5 wks',
+          targetHours: 60,
+          aiMode: 'Guided',
+          aiModeVariant: 'primary',
+          aiModeRules: 'Guided. Write your first training loop yourself before using AI for review.',
+          outcome: 'One trained anomaly detector (PyTorch autoencoder or LSTM/TCN), honestly compared with EWMA/MAD/STL/IsolationForest, served via ONNX with drift monitoring & gated retraining.',
+          securityDeliverable: {
+            title: 'Checksummed ONNX Artifacts & Poisoning Test',
+            practice: 'Model supply chain (artifact integrity, why loading pickle files is dangerous), poisoning of training telemetry, evasion basics.',
+            evidence: 'Checksummed ONNX artifacts, zero pickle loading, and a poisoning test.'
+          },
+          noAiCheck: 'Given a new fault type and 3 days of new data, extend the dataset, retrain, evaluate against baselines, and decide whether to promote without AI.',
+          concepts: [
+            { id: 'p5-c1', title: 'Time-series pitfalls (never split randomly; split by time), leakage, concept drift vs data drift (PSI/KS)', done: false },
+            { id: 'p5-c2', title: 'Neural network basics: tensors, forward/backward passes, loss, regularization, early stopping', done: false },
+            { id: 'p5-c3', title: 'Autoencoders, LSTM/TCN forecasters vs Isolation Forest & STL; precision, recall, F-beta, time-to-detect', done: false },
+            { id: 'p5-c4', title: 'ONNX export, CPU inference, model_registry, champion/challenger shadow mode, model cards', done: false }
+          ],
+          labs: [
+            { id: 'p5-lab1', title: 'In NumPy, implement a 1-hidden-layer network with manual backprop, fit XOR, and verify gradients numerically', done: false, prediction: '', result: '' },
+            { id: 'p5-lab2', title: 'Overfit a tiny model on purpose, plot train vs val loss, and fix with early stopping', done: false, prediction: '', result: '' },
+            { id: 'p5-lab3', title: 'Show leakage: evaluate the same model with a random split vs time split and compare scores', done: false, prediction: '', result: '' },
+            { id: 'p5-lab4', title: 'Export a tiny PyTorch model to ONNX and verify outputs match within ~1e-5; compute PSI drift', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'p5-m1', title: 'Dataset: 2+ weeks of fleet telemetry with scheduled chaos, synthetic daily load, and time-based train/val/test split', priority: 'CORE', done: false, note: '' },
+            { id: 'p5-m2', title: 'Baselines on same split: Phase 1 EWMA & MAD, STL residuals, and IsolationForest', priority: 'CORE', done: false, note: '' },
+            { id: 'p5-m3', title: 'Deep model (PyTorch autoencoder or LSTM/TCN) + honest comparison table reporting where deep model loses', priority: 'CORE', done: false, note: '' },
+            { id: 'p5-m4', title: 'ONNX serving in detection worker with PyTorch parity test + model_registry + shadow mode', priority: 'CORE', done: false, note: '' },
+            { id: 'p5-m5', title: 'Drift monitor (nightly PSI/KS + rolling precision) + gated retraining with auto-rollback + Model Card', priority: 'APPLIED', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'p5-x1', prompt: 'Why can’t you split a time series randomly?', explained: false },
+            { id: 'p5-x2', prompt: 'What is an autoencoder’s anomaly score, and why can a deep model lose to EWMA?', explained: false },
+            { id: 'p5-x3', prompt: 'What is the difference between data drift and concept drift?', explained: false },
+            { id: 'p5-x4', prompt: 'Why export to ONNX instead of serving PyTorch directly, and why never load untrusted pickle files?', explained: false }
+          ],
+          evidence: [
+            { id: 'p5-e1', title: 'Comparison table, model card, and training configs in repo', done: false },
+            { id: 'p5-e2', title: 'ONNX parity test and time-split leakage test pass in CI; shadow mode runs without raising alerts', done: false },
+            { id: 'p5-e3', title: 'Injected drift is detected, and a bad challenger is blocked by the promotion gate', done: false }
+          ],
+          resources: [
+            { id: 'p5-r1', title: 'PyTorch Official Tutorials', url: 'https://pytorch.org/tutorials/', tag: 'ML/ONNX', targetId: 'p5-m3' },
+            { id: 'p5-r2', title: 'ONNX Runtime Docs', url: 'https://onnxruntime.ai/docs/', tag: 'ML/ONNX', targetId: 'p5-m4' },
+            { id: 'p5-r3', title: 'scikit-learn IsolationForest', url: 'https://scikit-learn.org/stable/', tag: 'ML/ONNX', targetId: 'p5-m2' },
+            { id: 'p5-r4', title: 'MLflow Experiment Tracking', url: 'https://mlflow.org/docs/latest/', tag: 'Official Docs', targetId: 'p5-m3' }
+          ]
+        },
+        {
+          id: 'phase-6',
+          number: '06',
+          shortTitle: 'Background Systems & Earned Autonomy',
+          title: 'Phase 6: Background Systems & Auto-Management with Earned Autonomy',
+          duration: '6–8 wks',
+          targetHours: 90,
+          aiMode: 'Assisted / Guided',
+          aiModeVariant: 'amber',
+          aiModeRules: 'Guided for the state machine, idempotency, and locking; Assisted for everything else. Never delegate action-authorization logic.',
+          outcome: 'An automated Celery pipeline from detection -> explanation -> typed remediation with L0/L1/L2 earned autonomy state machine, blast-radius controls, and postmortem drafts.',
+          securityDeliverable: {
+            title: 'Action Safety, SSRF-Safe Notifier & Least-Privilege Worker',
+            practice: 'Allowlists, blast radius, idempotent effects, SSRF-safe notifier, least-privilege worker DB role, poison messages.',
+            evidence: 'Duplicate-delivery test, SSRF suite, and worker-role isolation test pass.'
+          },
+          noAiCheck: 'Diagnose an intentionally duplicated rollback and patch it with tests, without AI.',
+          concepts: [
+            { id: 'p6-c1', title: 'Celery workers, beat scheduling, exponential backoff + jitter, at-least-once delivery & idempotent effects', done: false },
+            { id: 'p6-c2', title: 'Sagas & compensating actions (undo), state machines, blast-radius controls, flapping detection, DLQs', done: false },
+            { id: 'p6-c3', title: 'Earned-autonomy design: L0 suggest -> L1 approve-first -> L2 automatic within limits, auto-demotion', done: false }
+          ],
+          labs: [
+            { id: 'p6-lab1', title: 'Cause duplicate delivery on purpose; make task idempotent with unique key and prove 1 effect', done: false, prediction: '', result: '' },
+            { id: 'p6-lab2', title: 'Implement retry with backoff + jitter; simulate a thundering herd with and without jitter', done: false, prediction: '', result: '' },
+            { id: 'p6-lab3', title: 'Draw 3-state autonomy machine as transition table; write property tests; build a tiny circuit breaker', done: false, prediction: '', result: '' },
+            { id: 'p6-lab4', title: 'Write an SSRF-unsafe fetcher, exploit against localhost, then fix with allowlist & IP checks', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'p6-m1', title: 'Celery pipeline: detection -> deduplicated incident -> explanation -> remediation proposal', priority: 'CORE', done: false, note: '' },
+            { id: 'p6-m2', title: 'Typed Action Registry (restart_service, rollback_release, scale_service, toggle_flag) with dry-run & undo; no raw shell', priority: 'CORE', done: false, note: '' },
+            { id: 'p6-m3', title: 'Earned Autonomy state machine (L0/L1/L2), autonomy_history snapshots, global kill switch, flapping guard', priority: 'CORE', done: false, note: '' },
+            { id: 'p6-m4', title: 'Dead-letter queue handling, saga undo on halfway failure, SSRF-safe notifier, least-privilege worker DB role', priority: 'CORE', done: false, note: '' },
+            { id: 'p6-m5', title: 'Grounded postmortem drafts + Autonomy Promotion Report replaying 30+ incidents (L0->L1->L2->demotion)', priority: 'APPLIED', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'p6-x1', prompt: 'What is the difference between at-least-once and exactly-once, and why must the effect be idempotent?', explained: false },
+            { id: 'p6-x2', prompt: 'Why can irreversible actions never exceed L1?', explained: false },
+            { id: 'p6-x3', prompt: 'What is flapping, and how do you prevent it?', explained: false },
+            { id: 'p6-x4', prompt: 'What evidence justifies promoting a playbook, and what triggers automatic demotion?', explained: false }
+          ],
+          evidence: [
+            { id: 'p6-e1', title: 'Redelivering an alert/action produces zero duplicate effects (one rollback, not two)', done: false },
+            { id: 'p6-e2', title: 'Autonomy state machine passes property tests; promotion report is in repo', done: false },
+            { id: 'p6-e3', title: 'Notifier rejects internal addresses; worker-role isolation test passes', done: false }
+          ],
+          resources: [
+            { id: 'p6-r1', title: 'Celery Documentation', url: 'https://docs.celeryq.dev/en/stable/', tag: 'Official Docs', targetId: 'p6-m1' },
+            { id: 'p6-r2', title: 'Valkey / Redis Docs', url: 'https://valkey.io/', tag: 'Official Docs', targetId: 'p6-c1' },
+            { id: 'p6-r3', title: 'OWASP SSRF Prevention Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html', tag: 'Security', targetId: 'p6-lab4' }
+          ]
+        },
+        {
+          id: 'phase-7',
+          number: '07',
+          shortTitle: 'Cloud & Delivery on AWS',
+          title: 'Phase 7: Cloud & Delivery on AWS',
+          duration: '6–8 wks',
+          targetHours: 90,
+          aiMode: 'Guided',
+          aiModeVariant: 'primary',
+          aiModeRules: 'Guided for IAM, networking, and Terraform apply. Use AI to review IAM policies and Terraform plans, but inspect every proposed cloud action yourself.',
+          outcome: 'Sentinel on AWS via Terraform watching an AWS-hosted fleet, scoped ECS remediation with explicit denies, SQS event pipeline, OIDC CI/CD, and CloudTrail cross-checks.',
+          securityDeliverable: {
+            title: 'IAM Deny-Test, Trivy Scan & CloudTrail Cross-Check',
+            practice: 'IAM least privilege, STS roles, Secrets Manager, GitHub OIDC, non-root container hardening, Trivy, CloudTrail, private DB/S3.',
+            evidence: 'IAM review, deny-test proving Sentinel cannot touch non-allowlisted services, and Trivy scan results documented.'
+          },
+          noAiCheck: 'From a clean environment, troubleshoot a deliberately unhealthy container and explain the deploy and rollback sequence.',
+          concepts: [
+            { id: 'p7-c1', title: 'IAM (users vs roles, trust policies, STS assume-role, permission boundaries), VPC, security groups, ECS/Fargate', done: false },
+            { id: 'p7-c2', title: 'S3 (private buckets, lifecycle, presigned URLs), SQS + DLQs, CloudWatch, CloudTrail, Secrets Manager/SSM', done: false },
+            { id: 'p7-c3', title: 'Terraform (plan, remote state + locking), GitHub Actions OIDC, container hardening, Trivy, AWS cost traps', done: false }
+          ],
+          labs: [
+            { id: 'p7-lab1', title: 'Write an IAM policy allowing 1 action on 1 resource; prove every other action is denied', done: false, prediction: '', result: '' },
+            { id: 'p7-lab2', title: 'Use Terraform to create an S3 bucket with lifecycle rule, destroy, apply again, and read each plan', done: false, prediction: '', result: '' },
+            { id: 'p7-lab3', title: 'Build same image two ways (fat root vs slim non-root) and compare size & Trivy findings', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'p7-m1', title: 'Set AWS spending budget & alerts BEFORE creating any cloud resource; containerize Sentinel + fleet', priority: 'CORE', done: false, note: '' },
+            { id: 'p7-m2', title: 'Write two Terraform stacks (sentinel & fleet) with separate IAM; deploy fleet on ECS/Fargate with private DB', priority: 'CORE', done: false, note: '' },
+            { id: 'p7-m3', title: 'Scoped ECS remediation role limited to fleet service ARNs with explicit denies + deny-test', priority: 'CORE', done: false, note: '' },
+            { id: 'p7-m4', title: 'Event-driven telemetry via SQS + DLQ; CI/CD with OIDC, gitleaks, pip/npm-audit, Trivy, smoke test & rollback', priority: 'CORE', done: false, note: '' },
+            { id: 'p7-m5', title: 'S3 checksummed model artifacts + AWS LLM spend alarm + CloudTrail cross-check query + Runbook', priority: 'CORE', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'p7-x1', prompt: 'What is the difference between an IAM user and an IAM role, and who evaluates a trust policy?', explained: false },
+            { id: 'p7-x2', prompt: 'How does least privilege limit blast radius if Sentinel itself is compromised?', explained: false },
+            { id: 'p7-x3', prompt: 'Why do NAT gateways surprise people on the AWS bill, and how does GitHub OIDC remove long-lived keys?', explained: false }
+          ],
+          evidence: [
+            { id: 'p7-e1', title: 'Reproducible deployment demonstrated; CI fails on tests and high-severity Trivy findings', done: false },
+            { id: 'p7-e2', title: 'Deny-test proves Sentinel cannot touch non-allowlisted services; AWS cost estimate in README', done: false }
+          ],
+          resources: [
+            { id: 'p7-r1', title: 'Terraform Tutorials', url: 'https://developer.hashicorp.com/terraform/tutorials', tag: 'Official Docs', targetId: 'p7-m2' },
+            { id: 'p7-r2', title: 'GitHub Actions OIDC', url: 'https://docs.github.com/en/actions', tag: 'Security', targetId: 'p7-m4' },
+            { id: 'p7-r3', title: 'Trivy Vulnerability Scanner', url: 'https://trivy.dev/', tag: 'Security', targetId: 'p7-m4' },
+            { id: 'p7-r4', title: 'AWS Docs & Bedrock', url: 'https://docs.aws.amazon.com/', tag: 'Official Docs', targetId: 'p7-m1' }
+          ]
+        },
+        {
+          id: 'phase-8',
+          number: '08',
+          shortTitle: 'Production, Security, MCP & Chaos Demo',
+          title: 'Phase 8: Production, Security, MCP & the Live Chaos Demo',
+          duration: '5–7 wks',
+          targetHours: 80,
+          aiMode: 'Red-Team',
+          aiModeVariant: 'amber',
+          aiModeRules: 'Red-Team / Adversarial: use AI as a skeptical reviewer and attacker against your own system—challenge claims, request evidence, propose attacks.',
+          outcome: 'Self-monitoring Sentinel, k6 load-test optimization, STRIDE + ASVS L1 + ZAP, 5 incident drills, read-only MCP server, and the 90-second live chaos demo.',
+          securityDeliverable: {
+            title: 'STRIDE, ASVS L1, ZAP Scan & MCP Tool Abuse Tests',
+            practice: 'STRIDE threat modeling, OWASP ASVS Level 1 subset, ZAP dynamic scan, 5 incident drills, Data Privacy Act (RA 10173), MCP abuse.',
+            evidence: 'Complete SECURITY.md with findings, fixes, and honest residual risks.'
+          },
+          noAiCheck: 'Implement a small new feature (e.g., a new detector type end-to-end), respond to an injected production-like failure, and explain your fix.',
+          concepts: [
+            { id: 'p8-c1', title: 'Observability of the observer (heartbeats, dead-man switches), OpenTelemetry basics, LLM drift observability', done: false },
+            { id: 'p8-c2', title: 'Load testing with k6, finding the latency knee, profiling, cost per million data points', done: false },
+            { id: 'p8-c3', title: 'STRIDE, OWASP ASVS L1, ZAP, backup/restore rehearsals, blameless postmortems, Data Privacy Act, MCP', done: false }
+          ],
+          labs: [
+            { id: 'p8-lab1', title: 'Add a heartbeat to Sentinel, kill it, and measure who notices and how fast', done: false, prediction: '', result: '' },
+            { id: 'p8-lab2', title: 'Write a k6 ramp test and find the "knee" where latency climbs; run STRIDE on 1 component on paper', done: false, prediction: '', result: '' },
+            { id: 'p8-lab3', title: 'Restore a backup into a scratch database and verify row counts', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'p8-m1', title: 'Self-monitoring external heartbeat + Operations Dashboard (ingest rate, detection latency, false-alarm rate, AI cost, drift)', priority: 'CORE', done: false, note: '' },
+            { id: 'p8-m2', title: 'k6 load test: find bottleneck, fix it, report before/after numbers + cost per million points', priority: 'CORE', done: false, note: '' },
+            { id: 'p8-m3', title: 'Update STRIDE threat model, run OWASP ZAP on staging, complete ASVS L1 subset, verify workspace data deletion', priority: 'CORE', done: false, note: '' },
+            { id: 'p8-m4', title: '5 Incident Drills + Postmortems: leaked API key, model outage, prompt regression, runaway loop, bad auto-action', priority: 'CORE', done: false, note: '' },
+            { id: 'p8-m5', title: 'MCP Capstone (~1 wk): read-only get_incident, query_metrics, list_services; token-scoped; injection tested', priority: 'APPLIED', done: false, note: '' },
+            { id: 'p8-m6', title: '90-second Live Chaos Demo video + published 30-incident replay suite + final README & case study', priority: 'CORE', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'p8-x1', prompt: 'Who watches the watcher, and how do you know it is working?', explained: false },
+            { id: 'p8-x2', prompt: 'What is the "knee" of a load curve, and what do the six letters of STRIDE stand for?', explained: false },
+            { id: 'p8-x3', prompt: 'Why must MCP write tools be approval-gated, and what residual risks does Sentinel still have?', explained: false }
+          ],
+          evidence: [
+            { id: 'p8-e1', title: 'One real performance improvement supported by before/after k6 measurements', done: false },
+            { id: 'p8-e2', title: 'SECURITY.md lists findings, fixes, and residual risks; backup restore & 5 drills documented', done: false },
+            { id: 'p8-e3', title: 'README has diagram, 90s demo video, deployment/cost info, and links to eval reports & model card', done: false }
+          ],
+          resources: [
+            { id: 'p8-r1', title: 'Grafana k6 Load Testing', url: 'https://grafana.com/docs/k6/latest/', tag: 'Official Docs', targetId: 'p8-m2' },
+            { id: 'p8-r2', title: 'Model Context Protocol (MCP)', url: 'https://modelcontextprotocol.io/', tag: 'Official Docs', targetId: 'p8-m5' },
+            { id: 'p8-r3', title: 'OWASP ASVS & ZAP', url: 'https://owasp.org/www-project-application-security-verification-standard/', tag: 'Security', targetId: 'p8-m3' },
+            { id: 'p8-r4', title: 'National Privacy Commission (PH)', url: 'https://privacy.gov.ph/', tag: 'Book/Guide', targetId: 'p8-m3' }
+          ]
+        },
+        {
+          id: 'ongoing',
+          number: '∞',
+          shortTitle: 'Weekly & Monthly Habits',
+          title: 'Ongoing Track: Get Ready for Real SWE Work',
+          duration: 'Ongoing',
+          targetHours: 60,
+          aiMode: 'Independent',
+          aiModeVariant: 'secondary',
+          aiModeRules: 'DSA, 5-minute teach-backs, and Review Gauntlets (30 min, 3–5 seeded defects, ≥80% target) are strictly No-AI.',
+          outcome: 'Sustained recall, peer/mentor code reviews, OJT/internship applications after Phase 2 & 3, and 5–8 concrete Sentinel interview stories.',
+          securityDeliverable: {
+            title: 'Monthly Review Gauntlet & PR Checklist',
+            practice: 'Every 4–6 weeks, find 3–5 seeded defects in 30 minutes without an AI reviewer (target: ≥80% found).',
+            evidence: 'Gauntlet scores logged in AI_LOG.md.'
+          },
+          noAiCheck: 'Complete a junior interview readiness check across all 9 dimensions (API+DB, SQL window function, debugging, tradeoffs, ML/AI evals, autonomy risk) without AI.',
+          concepts: [
+            { id: 'ong-c1', title: 'Spaced retrieval: answer last week’s explain-it questions from memory, then 5-min teach-back', done: false },
+            { id: 'ong-c2', title: 'Two interview formats: fully without AI, and AI-allowed (what to verify, what never to delegate)', done: false }
+          ],
+          labs: [
+            { id: 'ong-lab1', title: 'Every 4–6 wks: 30-min Review Gauntlet (find 3–5 seeded defects with no AI; target ≥80%)', done: false, prediction: '', result: '' }
+          ],
+          milestones: [
+            { id: 'ong-m1', title: 'Weekly: Solve 2–3 DSA problems by pattern with no AI; revisit failures after 1 week and 1 month', priority: 'CORE', done: true, note: '' },
+            { id: 'ong-m2', title: 'Weekly: Log 1 thing learned, 1 error diagnosed, 1 security observation, and 1 next step in STUDY_LOG.md', priority: 'CORE', done: false, note: '' },
+            { id: 'ong-m3', title: 'From Phase 2 & 3: Apply for internships, OJT, and junior roles; keep 2–3 real projects connected to Sentinel', priority: 'CORE', done: false, note: '' },
+            { id: 'ong-m4', title: 'Publish 2–3 short writeups (earned autonomy, detector eval where deep model lost, incident postmortem)', priority: 'APPLIED', done: false, note: '' }
+          ],
+          explainPrompts: [
+            { id: 'ong-x1', prompt: 'Tell the story of a duplicated delivery or a model that lost to EWMA on one fault type.', explained: false },
+            { id: 'ong-x2', prompt: 'Explain a time AI-generated code was wrong and how you caught it (AI_LOG.md).', explained: false }
+          ],
+          evidence: [
+            { id: 'ong-e1', title: 'One-page resume + 5–8 real Sentinel interview stories', done: false },
+            { id: 'ong-e2', title: 'STUDY_LOG.md and AI_LOG.md are current and reviewed monthly', done: false }
+          ],
+          resources: [
+            { id: 'ong-r1', title: 'AWS Well-Architected', url: 'https://aws.amazon.com/architecture/well-architected/', tag: 'Book/Guide', targetId: 'ong-m4' },
+            { id: 'ong-r2', title: 'OWASP Top 10', url: 'https://owasp.org/www-project-top-ten/', tag: 'Security', targetId: 'ong-lab1' }
+          ]
+        }
+      ];
+
+      const DEFAULT_STATE = {
+        theme: 'dark',
+        activeView: 'phases',
+        activePhaseId: 'phase-0',
+        phaseFilter: 'all',
+        diagramFilter: 'all',
+        selectedTargetId: '',
+        phases: PHASES_V8,
+        noAiPassed: { 'phase-0': true, 'phase-1': false, 'phase-2': false, 'phase-3': false, 'phase-4': false, 'phase-5': false, 'phase-6': false, 'phase-7': false, 'phase-8': false, 'ongoing': false },
+        securityVerified: { 'phase-0': true, 'phase-1': false, 'phase-2': false, 'phase-3': false, 'phase-4': false, 'phase-5': false, 'phase-6': false, 'phase-7': false, 'phase-8': false, 'ongoing': false },
+        hoursLogged: { 'phase-0': 22, 'phase-1': 42, 'phase-2': 18, 'phase-3': 0, 'phase-4': 0, 'phase-5': 0, 'phase-6': 0, 'phase-7': 0, 'phase-8': 0, 'ongoing': 10 },
+        openNotes: {},
+        openLabs: {}
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.phases)) {
+              return Object.assign({}, DEFAULT_STATE, parsed);
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function applyTheme() {
+        const html = document.documentElement;
+        const icon = document.getElementById('theme-toggle-icon');
+        if (state.theme === 'light') {
+          html.classList.remove('dark');
+          html.classList.add('light-theme');
+          if (icon) icon.textContent = 'dark_mode';
+        } else {
+          html.classList.add('dark');
+          html.classList.remove('light-theme');
+          if (icon) icon.textContent = 'light_mode';
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getDomain(url) {
+        try {
+          return new URL(url).hostname.replace(/^www\./, '');
+        } catch (e) {
+          return url;
+        }
+      }
+
+      function getPhaseStats(phase) {
+        const items = [
+          ...phase.concepts.map(c => c.done),
+          ...phase.labs.map(l => l.done),
+          ...phase.milestones.map(m => m.done),
+          ...phase.explainPrompts.map(x => x.explained),
+          ...phase.evidence.map(e => e.done)
+        ];
+        const total = items.length;
+        const done = items.filter(Boolean).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        return { total, done, pct };
+      }
+
+      function getGlobalStats() {
+        let total = 0;
+        let done = 0;
+        let hours = 0;
+        state.phases.forEach(p => {
+          const s = getPhaseStats(p);
+          total += s.total;
+          done += s.done;
+          hours += Number(state.hoursLogged[p.id] || 0);
+        });
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const weeksEst = Math.round(hours / 12);
+        return { total, done, pct, hours, weeksEst };
+      }
+
+      function getAiBadgeClasses(variant) {
+        if (variant === 'secondary') return 'bg-secondary-container/40 text-secondary border-secondary/30';
+        if (variant === 'amber') return 'bg-amber-container/40 text-amber border-amber/30';
+        return 'bg-primary-container/20 text-primary border-primary/30';
+      }
+
+      function getPriorityBadgeClasses(priority) {
+        if (priority === 'CORE') return 'bg-primary-container/20 text-primary border-primary/30';
+        if (priority === 'APPLIED') return 'bg-secondary-container/40 text-secondary border-secondary/30';
+        return 'bg-surface-container-high text-on-surface-variant border-zinc-border';
+      }
+
+      function getTagBadgeClasses(tag) {
+        if (tag === 'Security') return 'bg-error-container/30 text-error border-error/30';
+        if (tag === 'Official Docs') return 'bg-primary-container/20 text-primary border-primary/30';
+        if (tag === 'ML/ONNX') return 'bg-amber-container/40 text-amber border-amber/30';
+        return 'bg-surface-container-high text-on-surface-variant border-zinc-border';
+      }
+
+      function matchesFilter(isDone, isNoAiSection) {
+        const f = state.phaseFilter || 'all';
+        if (f === 'all') return true;
+        if (f === 'incomplete') return !isDone;
+        if (f === 'completed') return isDone;
+        if (f === 'noai') return isNoAiSection;
+        return true;
+      }
+
+      function renderGlobalHeader() {
+        const g = getGlobalStats();
+        document.getElementById('global-progress-bar').style.width = g.pct + '%';
+        document.getElementById('global-progress-pct').textContent = g.pct + '%';
+        document.getElementById('global-items-count').textContent = `${g.done} / ${g.total} items`;
+        document.getElementById('global-hours-logged').textContent = `${g.hours} / 540–840 hrs (~${g.weeksEst} / 45–61 wks)`;
+
+        document.querySelectorAll('.view-tab-btn').forEach(btn => {
+          const active = btn.getAttribute('data-view-tab') === state.activeView;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'view-tab-btn px-md py-xs rounded font-label text-label-sm bg-surface-container-high text-on-surface border border-zinc-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap'
+            : 'view-tab-btn px-md py-xs rounded font-label text-label-sm text-on-surface-variant border border-transparent hover:text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap';
+        });
+      }
+
+      function renderSidebar() {
+        const list = document.getElementById('phase-nav-list');
+        const r = 11;
+        const c = 2 * Math.PI * r;
+        list.innerHTML = state.phases.map(phase => {
+          const stats = getPhaseStats(phase);
+          const isActive = phase.id === state.activePhaseId && state.activeView === 'phases';
+          const offset = c - (stats.pct / 100) * c;
+          const ringColor = stats.pct === 100 ? 'text-secondary' : 'text-primary';
+
+          return `
+            <button
+              type="button"
+              data-phase-id="${phase.id}"
+              class="phase-nav-item w-full text-left px-md py-sm rounded flex items-center gap-md border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                isActive
+                  ? 'bg-surface-container-high border-zinc-border text-on-surface'
+                  : 'bg-transparent border-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
+              }"
+            >
+              <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
+                <svg class="w-7 h-7 -rotate-90" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle cx="14" cy="14" r="${r}" fill="none" stroke="currentColor" stroke-width="2.5" class="text-surface-container-highest" />
+                  <circle cx="14" cy="14" r="${r}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" stroke-linecap="round" class="${ringColor}" />
+                </svg>
+                <span class="absolute font-mono text-mono-xs text-on-surface tabular-nums">${escapeHtml(phase.number)}</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-xs">
+                  <span class="font-label text-label-sm truncate text-on-surface">${escapeHtml(phase.shortTitle)}</span>
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums shrink-0">${stats.pct}%</span>
+                </div>
+                <div class="flex items-center justify-between gap-xs mt-0.5">
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums">${escapeHtml(phase.duration)}</span>
+                  <span class="inline-flex items-center px-1.5 py-0.2 rounded-full border font-mono text-mono-xs ${getAiBadgeClasses(phase.aiModeVariant)}">${escapeHtml(phase.aiMode)}</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.phase-nav-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activePhaseId = btn.getAttribute('data-phase-id');
+            state.activeView = 'phases';
+            state.selectedTargetId = '';
+            saveState();
+            closeDrawers();
+            renderAll();
+          });
+        });
+      }
+
+      function renderActivePhase() {
+        const phase = state.phases.find(p => p.id === state.activePhaseId) || state.phases[0];
+        const stats = getPhaseStats(phase);
+        const passed = Boolean(state.noAiPassed[phase.id]);
+        const secDone = Boolean(state.securityVerified[phase.id]);
+        const hours = Number(state.hoursLogged[phase.id] || 0);
+        const filter = state.phaseFilter || 'all';
+
+        // 1. Phase Header Card
+        const filters = [
+          { id: 'all', label: 'All' },
+          { id: 'incomplete', label: 'Incomplete' },
+          { id: 'completed', label: 'Completed' },
+          { id: 'noai', label: 'No-AI Labs & Checks' }
+        ];
+
+        document.getElementById('phase-header-card').innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-lg">
+            <div class="flex flex-col gap-sm max-w-prose">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-sm bg-surface-container border border-zinc-border font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">
+                  PHASE ${escapeHtml(phase.number)} • ${escapeHtml(phase.duration)}
+                </span>
+                <span class="inline-flex items-center px-sm py-xs rounded-full border font-mono text-mono-xs ${getAiBadgeClasses(phase.aiModeVariant)}" data-design-text-token="mono-xs">
+                  AI Mode: ${escapeHtml(phase.aiMode)}
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                ${escapeHtml(phase.title)}
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                ${escapeHtml(phase.outcome)}
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-md shrink-0">
+              <div class="flex items-center gap-sm">
+                <label for="phase-hours-input" class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">Hours Logged:</label>
+                <input
+                  id="phase-hours-input"
+                  type="number"
+                  min="0"
+                  max="300"
+                  value="${hours}"
+                  class="w-20 px-sm py-xs rounded bg-zinc-ground border border-zinc-border font-mono text-mono-xs text-on-surface tabular-nums text-right focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                >
+                <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums">/ ~${phase.targetHours}h</span>
+              </div>
+              <div class="w-full sm:w-56 flex flex-col gap-xs">
+                <div class="flex items-center justify-between font-mono text-mono-xs tabular-nums">
+                  <span class="text-on-surface-variant">Phase Completion</span>
+                  <span class="text-secondary">${stats.done} / ${stats.total} (${stats.pct}%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary transition-all duration-surface-enter" style="width: ${stats.pct}%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Mode Rules Banner -->
+          <div class="rounded bg-surface-container-low border border-zinc-border px-lg py-md flex items-start gap-md">
+            <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">smart_toy</span>
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">AI Mode Rules</span>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">${escapeHtml(phase.aiModeRules)}</p>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center gap-sm pt-xs border-t border-zinc-border">
+            <span class="font-mono text-mono-xs text-on-surface-variant uppercase mr-xs">Filter Loop:</span>
+            ${filters.map(f => `
+              <button
+                type="button"
+                data-phase-filter="${f.id}"
+                class="phase-filter-pill px-md py-xs rounded-full font-label text-label-sm border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  filter === f.id
+                    ? 'bg-primary-container text-on-primary-container border-primary/30'
+                    : 'bg-surface-container text-on-surface-variant border-zinc-border hover:text-on-surface hover:bg-surface-container-high'
+                }"
+              >
+                ${escapeHtml(f.label)}
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('phase-hours-input').addEventListener('change', (e) => {
+          state.hoursLogged[phase.id] = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          renderGlobalHeader();
+        });
+
+        document.querySelectorAll('.phase-filter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.phaseFilter = btn.getAttribute('data-phase-filter');
+            saveState();
+            renderActivePhase();
+          });
+        });
+
+        // Helper for linked resource count per targetId
+        function resCountFor(targetId) {
+          return phase.resources.filter(r => r.targetId === targetId).length;
+        }
+
+        // a) Concepts to Learn (CORE)
+        const secConcepts = document.getElementById('section-concepts');
+        const filteredConcepts = phase.concepts.filter(c => matchesFilter(c.done, false));
+        if (filter === 'noai') {
+          secConcepts.classList.add('hidden');
+        } else {
+          secConcepts.classList.remove('hidden');
+          const cDone = phase.concepts.filter(c => c.done).length;
+          secConcepts.innerHTML = `
+            <header class="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">menu_book</span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">a) Concepts to Learn (CORE)</h3>
+              </div>
+              <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums">${cDone} / ${phase.concepts.length} mastered</span>
+            </header>
+            <div class="divide-y divide-zinc-border">
+              ${filteredConcepts.length === 0 ? `<div class="p-lg font-body text-body-sm text-on-surface-variant">No concepts match the current filter.</div>` : filteredConcepts.map(c => {
+                const rc = resCountFor(c.id);
+                return `
+                  <div class="px-xl py-md flex items-center justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change">
+                    <label class="flex items-center gap-md flex-1 min-w-0 cursor-pointer">
+                      <input type="checkbox" data-concept-id="${c.id}" ${c.done ? 'checked' : ''} class="concept-chk w-4 h-4 shrink-0 rounded-sm bg-zinc-ground border-zinc-border text-primary focus:ring-2 focus:ring-primary focus:ring-offset-0 cursor-pointer">
+                      <span class="font-body text-body-md ${c.done ? 'line-through text-on-surface-variant' : 'text-on-surface'}">${escapeHtml(c.title)}</span>
+                    </label>
+                    <button type="button" data-select-target="${c.id}" class="select-target-btn shrink-0 px-sm py-xs rounded-sm border font-mono text-mono-xs transition-colors duration-state-change ${state.selectedTargetId === c.id ? 'bg-primary-container/20 border-primary/30 text-primary' : 'bg-surface-container border-zinc-border text-on-surface-variant hover:text-on-surface'}">
+                      ${rc > 0 ? `${rc} docs` : '+ Link'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+          secConcepts.querySelectorAll('.concept-chk').forEach(chk => {
+            chk.addEventListener('change', () => {
+              const target = phase.concepts.find(x => x.id === chk.getAttribute('data-concept-id'));
+              if (target) target.done = chk.checked;
+              saveState();
+              renderAll();
+            });
+          });
+        }
+
+        // b) Concept Labs (No AI)
+        const secLabs = document.getElementById('section-labs');
+        const filteredLabs = phase.labs.filter(l => matchesFilter(l.done, true));
+        const lDone = phase.labs.filter(l => l.done).length;
+        secLabs.innerHTML = `
+          <header class="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-amber" aria-hidden="true">science</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">b) Concept Labs (No AI • 1–3 hrs)</h3>
+            </div>
+            <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums">${lDone} / ${phase.labs.length} completed</span>
+          </header>
+          <div class="divide-y divide-zinc-border">
+            ${filteredLabs.length === 0 ? `<div class="p-lg font-body text-body-sm text-on-surface-variant">No labs match the current filter.</div>` : filteredLabs.map((l, idx) => {
+              const isOpen = Boolean(state.openLabs[l.id]);
+              return `
+                <div class="px-xl py-md flex flex-col gap-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                  <div class="flex flex-wrap items-center justify-between gap-md">
+                    <label class="flex items-center gap-md flex-1 min-w-0 cursor-pointer">
+                      <input type="checkbox" data-lab-id="${l.id}" ${l.done ? 'checked' : ''} class="lab-chk w-4 h-4 shrink-0 rounded-sm bg-zinc-ground border-zinc-border text-amber focus:ring-2 focus:ring-amber focus:ring-offset-0 cursor-pointer">
+                      <span class="font-mono text-mono-xs text-amber shrink-0">LAB ${idx + 1}</span>
+                      <span class="font-body text-body-md ${l.done ? 'line-through text-on-surface-variant' : 'text-on-surface'}">${escapeHtml(l.title)}</span>
+                    </label>
+                    <button type="button" data-lab-toggle="${l.id}" class="lab-toggle-btn shrink-0 px-sm py-xs rounded font-mono text-mono-xs border transition-colors duration-state-change ${l.prediction || l.result ? 'bg-amber-container/40 text-amber border-amber/30' : 'bg-surface-container text-on-surface-variant border-zinc-border hover:text-on-surface'}">
+                      Log Prediction &amp; Result
+                    </button>
+                  </div>
+                  <div class="${isOpen ? '' : 'hidden'} pl-7 grid grid-cols-1 sm:grid-cols-2 gap-sm pt-xs">
+                    <input type="text" data-lab-pred="${l.id}" value="${escapeHtml(l.prediction || '')}" placeholder="Prediction before running..." class="lab-pred-input px-sm py-xs rounded bg-zinc-ground border border-zinc-border font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-amber">
+                    <input type="text" data-lab-res="${l.id}" value="${escapeHtml(l.result || '')}" placeholder="Observed result & surprise..." class="lab-res-input px-sm py-xs rounded bg-zinc-ground border border-zinc-border font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-amber">
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        secLabs.querySelectorAll('.lab-chk').forEach(chk => {
+          chk.addEventListener('change', () => {
+            const target = phase.labs.find(x => x.id === chk.getAttribute('data-lab-id'));
+            if (target) target.done = chk.checked;
+            saveState();
+            renderAll();
+          });
+        });
+        secLabs.querySelectorAll('.lab-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-lab-toggle');
+            state.openLabs[id] = !state.openLabs[id];
+            saveState();
+            renderActivePhase();
+          });
+        });
+        secLabs.querySelectorAll('.lab-pred-input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const target = phase.labs.find(x => x.id === inp.getAttribute('data-lab-pred'));
+            if (target) target.prediction = inp.value;
+            saveState();
+          });
+        });
+        secLabs.querySelectorAll('.lab-res-input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const target = phase.labs.find(x => x.id === inp.getAttribute('data-lab-res'));
+            if (target) target.result = inp.value;
+            saveState();
+          });
+        });
+
+        // c) Build Sentinel (Milestones)
+        const secMilestones = document.getElementById('section-milestones');
+        const filteredMilestones = phase.milestones.filter(m => matchesFilter(m.done, false));
+        if (filter === 'noai') {
+          secMilestones.classList.add('hidden');
+        } else {
+          secMilestones.classList.remove('hidden');
+          const mDone = phase.milestones.filter(m => m.done).length;
+          secMilestones.innerHTML = `
+            <header class="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_box</span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">c) Build Sentinel (Milestones)</h3>
+              </div>
+              <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums">${mDone} / ${phase.milestones.length} done</span>
+            </header>
+            <div class="divide-y divide-zinc-border">
+              ${filteredMilestones.length === 0 ? `<div class="p-lg font-body text-body-sm text-on-surface-variant">No milestones match the current filter.</div>` : filteredMilestones.map((m, idx) => {
+                const noteOpen = Boolean(state.openNotes[m.id]);
+                const hasNote = Boolean(m.note && m.note.trim());
+                const rc = resCountFor(m.id);
+                return `
+                  <div class="px-xl py-md flex flex-col gap-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                    <div class="flex items-center gap-md">
+                      <input id="chk-${m.id}" type="checkbox" data-milestone-id="${m.id}" ${m.done ? 'checked' : ''} class="milestone-checkbox w-4 h-4 shrink-0 rounded-sm bg-zinc-ground border-zinc-border text-secondary focus:ring-2 focus:ring-primary focus:ring-offset-0 cursor-pointer">
+                      <label for="chk-${m.id}" class="flex-1 min-w-0 cursor-pointer">
+                        <div class="flex flex-wrap items-center gap-sm">
+                          <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums">0${idx + 1}</span>
+                          <span class="px-1.5 py-0.5 rounded-sm border font-mono text-mono-xs uppercase tracking-wider ${getPriorityBadgeClasses(m.priority)}">${escapeHtml(m.priority)}</span>
+                          <span class="font-body text-body-md ${m.done ? 'line-through text-on-surface-variant' : 'text-on-surface'}">${escapeHtml(m.title)}</span>
+                        </div>
+                      </label>
+                      <div class="flex items-center gap-xs shrink-0">
+                        <button type="button" data-select-target="${m.id}" class="select-target-btn px-sm py-xs rounded font-mono text-mono-xs border transition-colors duration-state-change ${state.selectedTargetId === m.id ? 'bg-primary-container/20 border-primary/30 text-primary' : 'bg-surface-container border-zinc-border text-on-surface-variant hover:text-on-surface'}">
+                          ${rc > 0 ? `${rc} docs` : '+ Link'}
+                        </button>
+                        <button type="button" data-note-toggle="${m.id}" class="note-toggle-btn inline-flex items-center gap-xs px-sm py-xs rounded font-mono text-mono-xs border transition-colors duration-state-change ${hasNote ? 'bg-primary-container/15 text-primary border-primary/30' : 'bg-surface-container text-on-surface-variant border-zinc-border hover:text-on-surface'}">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_note</span>
+                          <span>${hasNote ? 'Note' : '+ Note'}</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="${noteOpen ? '' : 'hidden'} pl-7">
+                      <textarea data-note-input="${m.id}" rows="2" placeholder="Add implementation notes, commands, or blockers..." class="note-textarea w-full p-sm rounded bg-zinc-ground border border-zinc-border font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">${escapeHtml(m.note || '')}</textarea>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+          secMilestones.querySelectorAll('.milestone-checkbox').forEach(chk => {
+            chk.addEventListener('change', () => {
+              const target = phase.milestones.find(x => x.id === chk.getAttribute('data-milestone-id'));
+              if (target) target.done = chk.checked;
+              saveState();
+              renderAll();
+            });
+          });
+          secMilestones.querySelectorAll('.note-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-note-toggle');
+              state.openNotes[id] = !state.openNotes[id];
+              saveState();
+              renderActivePhase();
+            });
+          });
+          secMilestones.querySelectorAll('.note-textarea').forEach(ta => {
+            ta.addEventListener('input', () => {
+              const target = phase.milestones.find(x => x.id === ta.getAttribute('data-note-input'));
+              if (target) target.note = ta.value;
+              saveState();
+            });
+          });
+        }
+
+        // d) Explain-It Checkpoint (Aloud, No Notes)
+        const secExplain = document.getElementById('section-explain');
+        const filteredExplain = phase.explainPrompts.filter(x => matchesFilter(x.explained, true));
+        const xDone = phase.explainPrompts.filter(x => x.explained).length;
+        secExplain.innerHTML = `
+          <header class="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">record_voice_over</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">d) Explain-It Checkpoint (Aloud, No Notes)</h3>
+            </div>
+            <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums">${xDone} / ${phase.explainPrompts.length} recalled</span>
+          </header>
+          <div class="divide-y divide-zinc-border">
+            ${filteredExplain.length === 0 ? `<div class="p-lg font-body text-body-sm text-on-surface-variant">No explain-it prompts match the current filter.</div>` : filteredExplain.map(x => `
+              <div class="px-xl py-md flex flex-wrap items-center justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="font-body text-body-md flex-1 min-w-0 ${x.explained ? 'text-on-surface-variant' : 'text-on-surface'}">${escapeHtml(x.prompt)}</span>
+                <button type="button" data-explain-id="${x.id}" class="explain-toggle-btn shrink-0 px-sm py-xs rounded-full border font-mono text-mono-xs transition-colors duration-state-change ${
+                  x.explained ? 'bg-secondary-container/40 text-secondary border-secondary/30' : 'bg-surface-container text-on-surface-variant border-zinc-border hover:text-on-surface'
+                }">
+                  ${x.explained ? 'Explained From Memory ✓' : 'Mark Explained'}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        secExplain.querySelectorAll('.explain-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = phase.explainPrompts.find(x => x.id === btn.getAttribute('data-explain-id'));
+            if (target) target.explained = !target.explained;
+            saveState();
+            renderAll();
+          });
+        });
+
+        // e) Finish Line (Evidence Required)
+        const secEvidence = document.getElementById('section-evidence');
+        const filteredEvidence = phase.evidence.filter(e => matchesFilter(e.done, false));
+        if (filter === 'noai') {
+          secEvidence.classList.add('hidden');
+        } else {
+          secEvidence.classList.remove('hidden');
+          const eDone = phase.evidence.filter(e => e.done).length;
+          secEvidence.innerHTML = `
+            <header class="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">verified</span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">e) Finish Line (Evidence Required)</h3>
+              </div>
+              <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums">${eDone} / ${phase.evidence.length} verified</span>
+            </header>
+            <div class="divide-y divide-zinc-border">
+              ${filteredEvidence.length === 0 ? `<div class="p-lg font-body text-body-sm text-on-surface-variant">No evidence items match the current filter.</div>` : filteredEvidence.map(ev => `
+                <label class="px-xl py-md flex items-center gap-md cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                  <input type="checkbox" data-evidence-id="${ev.id}" ${ev.done ? 'checked' : ''} class="evidence-checkbox w-4 h-4 shrink-0 rounded-sm bg-zinc-ground border-zinc-border text-secondary focus:ring-2 focus:ring-secondary focus:ring-offset-0 cursor-pointer">
+                  <span class="font-body text-body-md ${ev.done ? 'line-through text-on-surface-variant' : 'text-on-surface'}">${escapeHtml(ev.title)}</span>
+                </label>
+              `).join('')}
+            </div>
+          `;
+          secEvidence.querySelectorAll('.evidence-checkbox').forEach(chk => {
+            chk.addEventListener('change', () => {
+              const target = phase.evidence.find(x => x.id === chk.getAttribute('data-evidence-id'));
+              if (target) target.done = chk.checked;
+              saveState();
+              renderAll();
+            });
+          });
+        }
+
+        // f) No-AI Transfer Check (7–14 Days Later)
+        document.getElementById('no-ai-check-card').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] ${passed ? 'text-secondary' : 'text-amber'}" aria-hidden="true">psychology</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                f) No-AI Transfer Check (7–14 Days Later)
+              </h3>
+            </div>
+            <span class="px-sm py-xs rounded-full border font-mono text-mono-xs ${
+              passed ? 'bg-secondary-container/40 text-secondary border-secondary/30' : 'bg-amber-container/40 text-amber border-amber/30'
+            }">
+              ${passed ? 'PASSED (≥80/100)' : 'PENDING VERIFICATION'}
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">${escapeHtml(phase.noAiCheck)}</p>
+          <footer class="pt-md border-t border-zinc-border flex flex-wrap items-center justify-between gap-md">
+            <span class="font-mono text-mono-xs text-on-surface-variant">
+              Rubric: 40 Correctness • 25 Reasoning • 20 Debugging • 15 Communication
+            </span>
+            <button
+              id="btn-toggle-no-ai"
+              type="button"
+              class="inline-flex items-center gap-sm px-md py-sm rounded font-label text-label-sm border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                passed ? 'bg-secondary-container text-on-secondary-container border-secondary/30' : 'bg-surface-container-high text-on-surface border-zinc-border hover:bg-surface-container-highest'
+              }"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">${passed ? 'check_circle' : 'radio_button_unchecked'}</span>
+              <span>${passed ? 'Score Rubric Passed (≥80/100)' : 'Score Rubric (≥80/100)'}</span>
+            </button>
+          </footer>
+        `;
+        document.getElementById('btn-toggle-no-ai').addEventListener('click', () => {
+          state.noAiPassed[phase.id] = !state.noAiPassed[phase.id];
+          saveState();
+          renderAll();
+        });
+
+        // Wire target item selection buttons for granular resource filtering
+        document.querySelectorAll('.select-target-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tid = btn.getAttribute('data-select-target');
+            state.selectedTargetId = state.selectedTargetId === tid ? '' : tid;
+            saveState();
+            renderActivePhase();
+            if (state.selectedTargetId) {
+              document.getElementById('res-target').value = state.selectedTargetId;
+              if (window.innerWidth < 1280) openResources();
+            }
+          });
+        });
+
+        // Right Column: Phase Security & SECURITY.md Evidence Mini-Card
+        document.getElementById('phase-security-card').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-error shrink-0" aria-hidden="true">shield_lock</span>
+              <h2 class="font-headline text-title-md text-on-surface">Phase Security &amp; SECURITY.md</h2>
+            </div>
+            <span class="px-sm py-xs rounded-sm bg-surface-container border border-zinc-border font-mono text-mono-xs text-on-surface-variant shrink-0">SECURITY.md</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-title text-title-md text-on-surface">${escapeHtml(phase.securityDeliverable.title)}</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">${escapeHtml(phase.securityDeliverable.practice)}</p>
+          </div>
+          <div class="rounded bg-zinc-ground border border-zinc-border px-md py-sm flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-mono text-mono-xs text-on-surface-variant uppercase">Required Proof</span>
+              <span class="font-body text-body-sm text-on-surface">${escapeHtml(phase.securityDeliverable.evidence)}</span>
+            </div>
+            <button
+              id="btn-toggle-sec-deliverable"
+              type="button"
+              class="shrink-0 px-sm py-xs rounded font-mono text-mono-xs border transition-colors duration-state-change ${
+                secDone ? 'bg-secondary-container/40 text-secondary border-secondary/30' : 'bg-surface-container text-on-surface-variant border-zinc-border hover:text-on-surface'
+              }"
+            >
+              ${secDone ? 'Verified' : 'Verify'}
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-toggle-sec-deliverable').addEventListener('click', () => {
+          state.securityVerified[phase.id] = !state.securityVerified[phase.id];
+          saveState();
+          renderActivePhase();
+        });
+
+        // Right Column: Granular Linked Resources
+        const targetSelect = document.getElementById('res-target');
+        const allTargets = [
+          ...phase.concepts.map((c, i) => ({ id: c.id, label: `Concept ${i + 1}: ${c.title.slice(0, 36)}…` })),
+          ...phase.milestones.map((m, i) => ({ id: m.id, label: `Milestone ${i + 1}: ${m.title.slice(0, 36)}…` })),
+          ...phase.labs.map((l, i) => ({ id: l.id, label: `Lab ${i + 1}: ${l.title.slice(0, 36)}…` }))
+        ];
+        targetSelect.innerHTML = `<option value="">Whole Phase (${escapeHtml(phase.number)})</option>` +
+          allTargets.map(t => `<option value="${t.id}" ${state.selectedTargetId === t.id ? 'selected' : ''}>${escapeHtml(t.label)}</option>`).join('');
+
+        const visibleResources = state.selectedTargetId
+          ? phase.resources.filter(r => r.targetId === state.selectedTargetId)
+          : phase.resources;
+
+        document.getElementById('resources-count-badge').textContent = String(visibleResources.length);
+        const filterBanner = document.getElementById('resource-filter-banner');
+        const clearBtn = document.getElementById('btn-clear-res-filter');
+        if (state.selectedTargetId) {
+          const found = allTargets.find(t => t.id === state.selectedTargetId);
+          document.getElementById('resource-filter-label').textContent = `Filtered: ${found ? found.label : state.selectedTargetId}`;
+          filterBanner.classList.remove('hidden');
+          clearBtn.classList.remove('hidden');
+        } else {
+          filterBanner.classList.add('hidden');
+          clearBtn.classList.add('hidden');
+        }
+
+        const resList = document.getElementById('linked-resources-list');
+        if (visibleResources.length === 0) {
+          resList.innerHTML = `<div class="p-xl text-center font-body text-body-sm text-on-surface-variant">No resources linked to this selection yet.</div>`;
+        } else {
+          resList.innerHTML = visibleResources.map(res => {
+            const tObj = allTargets.find(t => t.id === res.targetId);
+            const tBadge = tObj ? tObj.label.split(':')[0] : 'Phase';
+            return `
+              <div class="px-xl py-md flex items-start justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-start gap-md min-w-0">
+                  <span class="mt-0.5 inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container border border-zinc-border text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">language</span>
+                  </span>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface hover:text-primary truncate">${escapeHtml(res.title)}</a>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span class="font-mono text-mono-xs text-on-surface-variant truncate">${escapeHtml(getDomain(res.url))}</span>
+                      <span class="px-1.5 py-0.5 rounded-sm border font-mono text-mono-xs ${getTagBadgeClasses(res.tag)}">${escapeHtml(res.tag)}</span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-surface-container border border-zinc-border font-mono text-mono-xs text-on-surface-variant">${escapeHtml(tBadge)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-xs shrink-0">
+                  <button type="button" data-edit-res="${res.id}" aria-label="Edit resource" class="btn-edit-res w-7 h-7 inline-flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" data-del-res="${res.id}" aria-label="Delete resource" class="btn-del-res w-7 h-7 inline-flex items-center justify-center rounded text-on-surface-variant hover:text-error hover:bg-error-container/30">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          resList.querySelectorAll('.btn-del-res').forEach(btn => {
+            btn.addEventListener('click', () => {
+              phase.resources = phase.resources.filter(r => r.id !== btn.getAttribute('data-del-res'));
+              saveState();
+              renderActivePhase();
+            });
+          });
+
+          resList.querySelectorAll('.btn-edit-res').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const target = phase.resources.find(r => r.id === btn.getAttribute('data-edit-res'));
+              if (!target) return;
+              document.getElementById('res-edit-id').value = target.id;
+              document.getElementById('res-title').value = target.title;
+              document.getElementById('res-url').value = target.url;
+              document.getElementById('res-target').value = target.targetId || '';
+              document.getElementById('res-tag').value = target.tag || 'Official Docs';
+              document.getElementById('resource-form-mode-label').classList.remove('hidden');
+              document.getElementById('btn-cancel-edit-resource').classList.remove('hidden');
+              document.getElementById('btn-submit-resource-label').textContent = 'Save Changes';
+              document.getElementById('res-title').focus();
+            });
+          });
+        }
+      }
+
+      function renderDiagramView() {
+        const container = document.getElementById('view-diagram');
+        const g = getGlobalStats();
+        const dFilter = state.diagramFilter || 'all';
+
+        const visiblePhases = state.phases.filter(p => {
+          const s = getPhaseStats(p);
+          if (dFilter === 'active') return s.pct < 100;
+          if (dFilter === 'completed') return s.pct === 100;
+          return true;
+        });
+
+        const filterButtons = [
+          { id: 'all', label: 'All Phases (0–8 + ∞)' },
+          { id: 'active', label: 'In Progress & Next' },
+          { id: 'completed', label: 'Completed' }
+        ];
+
+        function nodeStatusBadge(done, inProgress) {
+          if (done) {
+            return `<span class="w-4 h-4 rounded-full bg-secondary-container/60 border border-secondary/50 text-secondary inline-flex items-center justify-center shrink-0" aria-hidden="true"><span class="material-symbols-outlined text-[12px]">check</span></span>`;
+          }
+          if (inProgress) {
+            return `<span class="w-4 h-4 rounded-full bg-amber-container/40 border border-amber/50 text-amber inline-flex items-center justify-center shrink-0" aria-hidden="true"><span class="w-1.5 h-1.5 rounded-full bg-amber"></span></span>`;
+          }
+          return `<span class="w-4 h-4 rounded-full bg-surface-container-high border border-zinc-border inline-flex items-center justify-center shrink-0" aria-hidden="true"></span>`;
+        }
+
+        container.innerHTML = `
+          <!-- Top Diagram Header + roadmap.sh-style Legend -->
+          <section class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-lg">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-lg">
+              <div class="flex flex-col gap-xs max-w-prose">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="px-sm py-xs rounded-sm bg-primary-container/20 border border-primary/30 font-mono text-mono-xs text-primary">VISUAL PROGRESS TREE</span>
+                  <span class="px-sm py-xs rounded-sm bg-surface-container border border-zinc-border font-mono text-mono-xs text-on-surface-variant tabular-nums">${g.done} / ${g.total} nodes done (${g.pct}%)</span>
+                </div>
+                <h2 class="font-headline text-headline-lg text-on-surface">Sentinel Learning &amp; Build Roadmap Diagram</h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Follow the central spine from Phase 0 to Phase 8. Click any sub-node to toggle completion live, or click a spine phase card to open its full 6-part checklist.
+                </p>
+              </div>
+
+              <!-- roadmap.sh-style Legend Box -->
+              <div class="rounded bg-zinc-ground border border-zinc-border p-md flex flex-col gap-xs shrink-0 min-w-[240px]">
+                <span class="font-mono text-mono-xs text-on-surface-variant uppercase tracking-wider mb-xs">Node Legend</span>
+                <div class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                  ${nodeStatusBadge(true, false)}
+                  <span>Done / Verified</span>
+                </div>
+                <div class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                  ${nodeStatusBadge(false, true)}
+                  <span>Active / In Progress</span>
+                </div>
+                <div class="flex items-center gap-sm font-body text-body-sm text-on-surface">
+                  ${nodeStatusBadge(false, false)}
+                  <span>Queued / Not Started</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-zinc-border">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="font-mono text-mono-xs text-on-surface-variant uppercase mr-xs">View:</span>
+                ${filterButtons.map(f => `
+                  <button
+                    type="button"
+                    data-diagram-filter="${f.id}"
+                    class="diagram-filter-btn px-md py-xs rounded-full font-label text-label-sm border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                      dFilter === f.id
+                        ? 'bg-primary-container text-on-primary-container border-primary/30'
+                        : 'bg-surface-container text-on-surface-variant border-zinc-border hover:text-on-surface hover:bg-surface-container-high'
+                    }"
+                  >${escapeHtml(f.label)}</button>
+                `).join('')}
+              </div>
+              <span class="font-mono text-mono-xs text-on-surface-variant">Left: Concepts &amp; No-AI Labs • Center: Spine • Right: Build, Security &amp; Transfer</span>
+            </div>
+          </section>
+
+          <!-- Vertical Spine + Branching Tree -->
+          <section class="relative flex flex-col gap-0 py-md">
+            ${visiblePhases.length === 0 ? `
+              <div class="rounded-md bg-surface border border-zinc-border p-xl text-center font-body text-body-md text-on-surface-variant">
+                No phases match the current diagram filter.
+              </div>
+            ` : visiblePhases.map((phase, idx) => {
+              const s = getPhaseStats(phase);
+              const isCurrent = phase.id === state.activePhaseId;
+              const secDone = Boolean(state.securityVerified[phase.id]);
+              const noAiDone = Boolean(state.noAiPassed[phase.id]);
+              const isDone = s.pct === 100;
+              const isStarted = s.done > 0 && s.pct < 100;
+              const spineBorder = isDone
+                ? 'border-secondary bg-surface'
+                : isCurrent || isStarted
+                  ? 'border-primary bg-surface'
+                  : 'border-zinc-border bg-surface';
+              const isLast = idx === visiblePhases.length - 1;
+
+              return `
+                <div class="relative flex flex-col">
+                  <!-- Desktop 3-column spine layout / Mobile left-spine connected tree -->
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-sm lg:gap-0 items-stretch">
+
+                    <!-- LEFT BRANCH: Concepts & No-AI Labs (4 cols) -->
+                    <div class="lg:col-span-4 min-w-0 flex items-center order-2 lg:order-1 pl-md lg:pl-0 border-l-2 border-primary/50 lg:border-l-0 ml-sm lg:ml-0">
+                      <div class="w-full min-w-0 flex items-center">
+                        <!-- Mobile left-spine dashed connector -->
+                        <div class="lg:hidden w-4 border-t-2 border-dashed border-primary/60 shrink-0 -ml-md mr-xs" aria-hidden="true"></div>
+                        <div class="flex-1 min-w-0 rounded-md bg-surface border border-zinc-border p-md flex flex-col gap-sm">
+                          <div class="flex items-center justify-between gap-sm pb-xs border-b border-zinc-border">
+                            <span class="font-mono text-mono-xs text-primary uppercase truncate">Concepts &amp; No-AI Labs</span>
+                            <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums shrink-0">${phase.concepts.filter(c=>c.done).length + phase.labs.filter(l=>l.done).length}/${phase.concepts.length + phase.labs.length}</span>
+                          </div>
+                          <div class="flex flex-col gap-xs min-w-0">
+                            ${phase.concepts.slice(0, 3).map(c => `
+                              <button type="button" data-diag-toggle="concept" data-diag-phase="${phase.id}" data-diag-id="${c.id}" class="diag-node-btn w-full min-w-0 text-left px-sm py-xs rounded border border-zinc-border bg-surface-container-low hover:bg-surface-container flex items-center gap-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                ${nodeStatusBadge(c.done, !c.done && isStarted)}
+                                <span class="font-body text-body-sm truncate min-w-0 flex-1 ${c.done ? 'line-through text-on-surface-variant' : 'text-on-surface'}">${escapeHtml(c.title)}</span>
+                              </button>
+                            `).join('')}
+                            ${phase.labs.slice(0, 2).map((l, li) => `
+                              <button type="button" data-diag-toggle="lab" data-diag-phase="${phase.id}" data-diag-id="${l.id}" class="diag-node-btn w-full min-w-0 text-left px-sm py-xs rounded border border-amber/30 bg-amber-container/20 hover:bg-amber-container/30 flex items-center gap-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+                                ${nodeStatusBadge(l.done, !l.done && isStarted)}
+                                <span class="font-mono text-mono-xs text-amber shrink-0">LAB ${li + 1}</span>
+                                <span class="font-body text-body-sm truncate min-w-0 flex-1 ${l.done ? 'line-through text-on-surface-variant' : 'text-on-surface'}">${escapeHtml(l.title)}</span>
+                              </button>
+                            `).join('')}
+                          </div>
+                        </div>
+                        <!-- Dotted horizontal branch connector (desktop) -->
+                        <div class="hidden lg:block w-6 border-t-2 border-dashed border-primary/60 shrink-0" aria-hidden="true"></div>
+                      </div>
+                    </div>
+
+                    <!-- CENTER SPINE: Main Phase Node + Vertical Spine Connector (4 cols) -->
+                    <div class="lg:col-span-4 min-w-0 flex flex-col items-center justify-center order-1 lg:order-2">
+                      ${idx > 0 ? `<div class="hidden lg:block w-0.5 h-6 bg-primary/50" aria-hidden="true"></div>` : `<div class="hidden lg:block h-2" aria-hidden="true"></div>`}
+                      <button
+                        type="button"
+                        data-diag-open-phase="${phase.id}"
+                        class="diag-phase-card w-full min-w-0 text-left rounded-md border-2 p-lg flex flex-col gap-sm transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${spineBorder}"
+                      >
+                        <div class="flex items-center justify-between gap-sm">
+                          <div class="flex items-center gap-xs min-w-0">
+                            <span class="px-sm py-0.5 rounded-sm bg-surface-container border border-zinc-border font-mono text-mono-xs text-on-surface tabular-nums shrink-0">PHASE ${escapeHtml(phase.number)}</span>
+                            <span class="px-sm py-0.5 rounded-full border font-mono text-mono-xs truncate ${getAiBadgeClasses(phase.aiModeVariant)}">${escapeHtml(phase.aiMode)}</span>
+                          </div>
+                          <span class="font-mono text-mono-xs tabular-nums shrink-0 ${isDone ? 'text-secondary' : 'text-primary'}">${s.pct}%</span>
+                        </div>
+                        <h3 class="font-headline text-title-md text-on-surface">${escapeHtml(phase.shortTitle)}</h3>
+                        <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                          <div class="h-full rounded-full ${isDone ? 'bg-secondary' : 'bg-primary'} transition-all duration-surface-enter" style="width: ${s.pct}%;"></div>
+                        </div>
+                        <div class="flex items-center justify-between font-mono text-mono-xs text-on-surface-variant tabular-nums">
+                          <span>${escapeHtml(phase.duration)}</span>
+                          <span>${s.done} / ${s.total} items</span>
+                        </div>
+                      </button>
+                      ${!isLast ? `<div class="hidden lg:block w-0.5 h-6 bg-primary/50" aria-hidden="true"></div>` : `<div class="hidden lg:block h-2" aria-hidden="true"></div>`}
+                    </div>
+
+                    <!-- RIGHT BRANCH: Build Sentinel + Security & Transfer Gate (4 cols) -->
+                    <div class="lg:col-span-4 min-w-0 flex items-center order-3 pl-md lg:pl-0 border-l-2 border-primary/50 lg:border-l-0 ml-sm lg:ml-0 pb-md lg:pb-0">
+                      <div class="w-full min-w-0 flex items-center">
+                        <!-- Mobile left-spine dashed connector -->
+                        <div class="lg:hidden w-4 border-t-2 border-dashed border-secondary/60 shrink-0 -ml-md mr-xs" aria-hidden="true"></div>
+                        <!-- Dotted horizontal branch connector (desktop) -->
+                        <div class="hidden lg:block w-6 border-t-2 border-dashed border-secondary/60 shrink-0" aria-hidden="true"></div>
+                        <div class="flex-1 min-w-0 rounded-md bg-surface border border-zinc-border p-md flex flex-col gap-sm">
+                          <div class="flex items-center justify-between gap-sm pb-xs border-b border-zinc-border">
+                            <span class="font-mono text-mono-xs text-secondary uppercase truncate">Build Sentinel &amp; Gates</span>
+                            <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums shrink-0">${phase.milestones.filter(m=>m.done).length}/${phase.milestones.length}</span>
+                          </div>
+                          <div class="flex flex-col gap-xs min-w-0">
+                            ${phase.milestones.slice(0, 3).map(m => `
+                              <button type="button" data-diag-toggle="milestone" data-diag-phase="${phase.id}" data-diag-id="${m.id}" class="diag-node-btn w-full min-w-0 text-left px-sm py-xs rounded border border-zinc-border bg-surface-container-low hover:bg-surface-container flex items-center gap-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                                ${nodeStatusBadge(m.done, !m.done && isStarted)}
+                                <span class="px-1 py-0.2 rounded-sm border font-mono text-mono-xs shrink-0 ${getPriorityBadgeClasses(m.priority)}">${escapeHtml(m.priority)}</span>
+                                <span class="font-body text-body-sm truncate min-w-0 flex-1 ${m.done ? 'line-through text-on-surface-variant' : 'text-on-surface'}">${escapeHtml(m.title)}</span>
+                              </button>
+                            `).join('')}
+                            <div class="grid grid-cols-2 gap-xs pt-xs min-w-0">
+                              <button type="button" data-diag-toggle="security" data-diag-phase="${phase.id}" class="diag-node-btn min-w-0 text-left px-sm py-xs rounded border flex items-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error ${secDone ? 'border-secondary/40 bg-secondary-container/20 text-secondary' : 'border-error/30 bg-error-container/20 text-error'}">
+                                ${nodeStatusBadge(secDone, false)}
+                                <span class="font-mono text-mono-xs truncate">SECURITY.md</span>
+                              </button>
+                              <button type="button" data-diag-toggle="noai" data-diag-phase="${phase.id}" class="diag-node-btn min-w-0 text-left px-sm py-xs rounded border flex items-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${noAiDone ? 'border-secondary/40 bg-secondary-container/20 text-secondary' : 'border-zinc-border bg-surface-container text-on-surface-variant'}">
+                                ${nodeStatusBadge(noAiDone, false)}
+                                <span class="font-mono text-mono-xs truncate">No-AI ≥80</span>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </section>
+        `;
+
+        container.querySelectorAll('.diagram-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.diagramFilter = btn.getAttribute('data-diagram-filter');
+            saveState();
+            renderDiagramView();
+          });
+        });
+
+        container.querySelectorAll('.diag-phase-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activePhaseId = btn.getAttribute('data-diag-open-phase');
+            state.activeView = 'phases';
+            state.selectedTargetId = '';
+            saveState();
+            renderAll();
+          });
+        });
+
+        container.querySelectorAll('.diag-node-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const kind = btn.getAttribute('data-diag-toggle');
+            const pid = btn.getAttribute('data-diag-phase');
+            const tid = btn.getAttribute('data-diag-id');
+            const phase = state.phases.find(p => p.id === pid);
+            if (!phase) return;
+
+            if (kind === 'concept') {
+              const item = phase.concepts.find(x => x.id === tid);
+              if (item) item.done = !item.done;
+            } else if (kind === 'lab') {
+              const item = phase.labs.find(x => x.id === tid);
+              if (item) item.done = !item.done;
+            } else if (kind === 'milestone') {
+              const item = phase.milestones.find(x => x.id === tid);
+              if (item) item.done = !item.done;
+            } else if (kind === 'security') {
+              state.securityVerified[pid] = !state.securityVerified[pid];
+            } else if (kind === 'noai') {
+              state.noAiPassed[pid] = !state.noAiPassed[pid];
+            }
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderAimlView() {
+        const features = [
+          { num: '1', name: 'Incident Explainer (ranked hypotheses w/ cited evidence)', baseline: 'Rule-based runbook matcher', measure: 'accuracy@1 and @3 on 30 seeded incidents; citation validity; cost & latency', rule: 'Read-only tools; every cited value must exist in recorded data; model never triggers actions', phase: 'Phase 4' },
+          { num: '2', name: 'Similar-Incident Retrieval (RAG over past postmortems)', baseline: 'No retrieval', measure: 'Explainer accuracy with and without it', rule: 'Workspace-scoped; retrieved text is data, not instructions', phase: 'Phase 4' },
+          { num: '3', name: 'Learned Anomaly Detector (autoencoder or sequence model)', baseline: 'EWMA/MAD, STL residuals, Isolation Forest', measure: 'Precision, recall, time-to-detect, false alarms/day per fault type', rule: 'Shadow mode first; promotion gate; ONNX parity test', phase: 'Phase 5' },
+          { num: '4', name: 'Drift Monitor & Gated Retraining', baseline: 'Manual retraining', measure: 'Drift flagged on injected shift; challenger vs champion on replay suite', rule: 'Automatic rollback of a bad model version', phase: 'Phase 5' },
+          { num: '5', name: 'Remediation Proposals (playbook picks an action)', baseline: 'Static runbook mapping', measure: 'Approval rate, success rate, count of harmful actions', rule: 'Typed, allowlisted tools; humans approve until autonomy is earned', phase: 'Phase 6' },
+          { num: '6', name: 'Postmortem Draft', baseline: 'Template with timeline', measure: 'Grounding check (every fact exists in recorded events); reviewer edits per draft', rule: 'Draft only, labeled AI-generated', phase: 'Phase 6' },
+          { num: '7', name: 'Ask Sentinel (MCP, read-only tools)', baseline: 'Dashboard filters', measure: 'Tool-call accuracy on 30 questions', rule: 'Scope comes from token; write tools only create approval-gated drafts', phase: 'Phase 8' }
+        ];
+
+        document.getElementById('view-aiml').innerHTML = `
+          <section class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <h2 class="font-headline text-headline-lg text-on-surface">AI &amp; Machine Learning Features in Sentinel</h2>
+              <span class="px-md py-xs rounded-sm bg-primary-container/20 border border-primary/30 font-mono text-mono-xs text-primary">Models propose • Code validates • Humans approve</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Every AI and ML feature has a deterministic baseline it must beat (or honestly lose to), a quantitative measurement, and a hard safety guardrail.
+            </p>
+          </section>
+
+          <section class="rounded-md bg-surface border border-zinc-border overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-zinc-border bg-surface-container-low font-mono text-mono-xs text-on-surface-variant uppercase">
+                  <th class="px-lg py-md">#</th>
+                  <th class="px-lg py-md">Feature</th>
+                  <th class="px-lg py-md">Baseline to Beat</th>
+                  <th class="px-lg py-md">How Measured</th>
+                  <th class="px-lg py-md">Safety Rule</th>
+                  <th class="px-lg py-md text-right">Phase</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-border">
+                ${features.map(f => `
+                  <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-lg py-md font-mono text-mono-xs text-primary">${f.num}</td>
+                    <td class="px-lg py-md font-label text-label-lg text-on-surface">${escapeHtml(f.name)}</td>
+                    <td class="px-lg py-md font-body text-body-sm text-on-surface-variant">${escapeHtml(f.baseline)}</td>
+                    <td class="px-lg py-md font-body text-body-sm text-on-surface-variant">${escapeHtml(f.measure)}</td>
+                    <td class="px-lg py-md font-body text-body-sm text-on-surface">${escapeHtml(f.rule)}</td>
+                    <td class="px-lg py-md text-right whitespace-nowrap font-mono text-mono-xs text-secondary">${escapeHtml(f.phase)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      function renderSecurityView() {
+        const container = document.getElementById('view-security');
+        const rows = state.phases.map(p => {
+          const verified = Boolean(state.securityVerified[p.id]);
+          return `
+            <tr class="border-b border-zinc-border hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-lg py-md font-mono text-mono-xs text-primary whitespace-nowrap tabular-nums">Phase ${escapeHtml(p.number)}</td>
+              <td class="px-lg py-md font-label text-label-lg text-on-surface">${escapeHtml(p.securityDeliverable.title)}</td>
+              <td class="px-lg py-md font-body text-body-sm text-on-surface-variant">${escapeHtml(p.securityDeliverable.practice)}</td>
+              <td class="px-lg py-md font-body text-body-sm text-on-surface">${escapeHtml(p.securityDeliverable.evidence)}</td>
+              <td class="px-lg py-md text-right whitespace-nowrap">
+                <button type="button" data-sec-phase="${p.id}" class="sec-table-toggle px-sm py-xs rounded-full border font-mono text-mono-xs transition-colors duration-state-change ${verified ? 'bg-secondary-container/40 text-secondary border-secondary/30' : 'bg-surface-container text-on-surface-variant border-zinc-border hover:text-on-surface'}">
+                  ${verified ? 'Verified' : 'Pending'}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <section class="rounded-md bg-surface border border-zinc-border p-xl flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-lg text-on-surface">Security Thread (SECURITY.md • Phases 0–8)</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Learn security in layers beside Sentinel. Every phase contributes tested evidence to SECURITY.md.
+              </p>
+            </div>
+            <span class="px-md py-xs rounded-sm bg-error-container/30 border border-error/30 font-mono text-mono-xs text-error">OWASP API + LLM Top 10 + RA 10173</span>
+          </section>
+          <section class="rounded-md bg-surface border border-zinc-border overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-zinc-border bg-surface-container-low font-mono text-mono-xs text-on-surface-variant uppercase">
+                  <th class="px-lg py-md">Phase</th>
+                  <th class="px-lg py-md">Deliverable</th>
+                  <th class="px-lg py-md">Learn &amp; Practice</th>
+                  <th class="px-lg py-md">Required Evidence</th>
+                  <th class="px-lg py-md text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </section>
+        `;
+        container.querySelectorAll('.sec-table-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-sec-phase');
+            state.securityVerified[id] = !state.securityVerified[id];
+            saveState();
+            renderSecurityView();
+          });
+        });
+      }
+
+      function renderPortfolioView() {
+        const cutOrder = [
+          { step: '1', item: 'Tier 3 stretch features (log template mining, SLO burn-rate alerts, chat approvals, cloud-cost pack)' },
+          { step: '2', item: 'The MCP capstone (Phase 8)' },
+          { step: '3', item: 'Automated retraining (keep the ONNX model and the drift monitor)' },
+          { step: '4', item: 'Gateway depth (keep a thin Fastify + Zod proxy)' },
+          { step: '5', item: 'ECS/Fargate (use a single instance with Docker Compose)' },
+          { step: '6', item: 'Deeper OWASP ZAP and ASVS L1 work' }
+        ];
+
+        const neverCut = [
+          'Replay suite & AI/ML evals',
+          'Cross-workspace authorization tests',
+          '20+ hostile telemetry red-team set',
+          'Earned-autonomy state machine & property tests',
+          'Live deploy & SECURITY.md',
+          'No-AI Concept Labs & Explain-It Checkpoints'
+        ];
+
+        document.getElementById('view-portfolio').innerHTML = `
+          <section class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <h2 class="font-headline text-headline-lg text-on-surface">Portfolio, 90-Second Demo &amp; Cut Order (38–50 wks)</h2>
+              <span class="px-md py-xs rounded-sm bg-secondary-container/40 border border-secondary/30 font-mono text-mono-xs text-secondary">Apply for OJT/Internships after Phase 2 &amp; 3</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">
+              The 90-second demo moment: break the lab fleet live → Sentinel detects it → ranked explanation cites exact metrics/log lines → 1-tap rollback approval → service recovers → grounded postmortem draft.
+            </p>
+          </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+            <article class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-md">
+              <h3 class="font-headline text-headline-md text-on-surface">If Time Runs Short: Cut in This Exact Order</h3>
+              <div class="divide-y divide-zinc-border">
+                ${cutOrder.map(c => `
+                  <div class="py-sm flex items-start gap-md">
+                    <span class="px-sm py-0.5 rounded-sm bg-amber-container/40 border border-amber/30 font-mono text-mono-xs text-amber shrink-0">Cut ${c.step}</span>
+                    <span class="font-body text-body-sm text-on-surface">${escapeHtml(c.item)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+
+            <article class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-md">
+              <h3 class="font-headline text-headline-md text-on-surface">Never Cut (Core Learning &amp; Safety)</h3>
+              <div class="divide-y divide-zinc-border">
+                ${neverCut.map(n => `
+                  <div class="py-sm flex items-center gap-md">
+                    <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">verified</span>
+                    <span class="font-body text-body-sm text-on-surface">${escapeHtml(n)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      function renderLogsView() {
+        document.getElementById('view-logs').innerHTML = `
+          <section class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-sm">
+            <h2 class="font-headline text-headline-lg text-on-surface">Logs, Templates &amp; Assessment Rubrics</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Standardized templates for STUDY_LOG.md, Concept Labs, Delegated Mode Tickets, AI_LOG.md, and the 100-point Independent Transfer Rubric.
+            </p>
+          </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+            <article class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-headline-md text-on-surface">Independent Transfer Assessment</h3>
+                <span class="px-sm py-xs rounded-full bg-secondary-container/40 border border-secondary/30 font-mono text-mono-xs text-secondary">Pass ≥ 80 / 100</span>
+              </div>
+              <div class="divide-y divide-zinc-border font-body text-body-sm">
+                <div class="py-sm flex items-center justify-between gap-md"><span class="text-on-surface">Correctness + Tests (new task + error case)</span><span class="font-mono text-mono-xs text-primary tabular-nums">40 pts</span></div>
+                <div class="py-sm flex items-center justify-between gap-md"><span class="text-on-surface">Reasoning (logic, data flow &amp; tradeoffs without AI)</span><span class="font-mono text-mono-xs text-primary tabular-nums">25 pts</span></div>
+                <div class="py-sm flex items-center justify-between gap-md"><span class="text-on-surface">Debugging (fix injected bug from observations)</span><span class="font-mono text-mono-xs text-primary tabular-nums">20 pts</span></div>
+                <div class="py-sm flex items-center justify-between gap-md"><span class="text-on-surface">Communication (clear short walkthrough)</span><span class="font-mono text-mono-xs text-primary tabular-nums">15 pts</span></div>
+              </div>
+            </article>
+
+            <article class="rounded-md bg-surface border border-zinc-border p-xl flex flex-col gap-md">
+              <h3 class="font-headline text-headline-md text-on-surface">Concept Lab &amp; STUDY_LOG.md Templates</h3>
+              <pre class="p-md rounded bg-zinc-ground border border-zinc-border font-mono text-mono-xs text-on-surface-variant overflow-x-auto leading-relaxed">Concept Lab:
+Question • Prediction • Experiment • Result • What surprised me • 3-sentence explanation
+
+Weekly STUDY_LOG.md:
+Week &amp; hours • Feature shipped • Concept in own words • What failed &amp; how I investigated • Predictions I got wrong • AI mode &amp; verified • Security observation • Next 7–14d practice</pre>
+            </article>
+          </div>
+        `;
+      }
+
+      function renderViews() {
+        document.querySelectorAll('.workspace-view').forEach(v => v.classList.add('hidden'));
+        document.getElementById('view-' + state.activeView).classList.remove('hidden');
+
+        if (state.activeView === 'phases') renderActivePhase();
+        if (state.activeView === 'diagram') renderDiagramView();
+        if (state.activeView === 'aiml') renderAimlView();
+        if (state.activeView === 'security') renderSecurityView();
+        if (state.activeView === 'portfolio') renderPortfolioView();
+        if (state.activeView === 'logs') renderLogsView();
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderGlobalHeader();
+        renderSidebar();
+        renderViews();
+      }
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        saveState();
+        applyTheme();
+      });
+
+      function openSidebar() {
+        document.getElementById('phase-sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.remove('hidden');
+      }
+      function openResources() {
+        document.getElementById('resource-panel').classList.remove('translate-x-full');
+        document.getElementById('resource-backdrop').classList.remove('hidden');
+      }
+      function closeDrawers() {
+        document.getElementById('phase-sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+        document.getElementById('resource-panel').classList.add('translate-x-full');
+        document.getElementById('resource-backdrop').classList.add('hidden');
+      }
+
+      document.getElementById('btn-open-sidebar').addEventListener('click', openSidebar);
+      document.getElementById('btn-close-sidebar').addEventListener('click', closeDrawers);
+      document.getElementById('sidebar-backdrop').addEventListener('click', closeDrawers);
+      document.getElementById('btn-open-resources').addEventListener('click', openResources);
+      document.getElementById('btn-close-resources').addEventListener('click', closeDrawers);
+      document.getElementById('resource-backdrop').addEventListener('click', closeDrawers);
+
+      document.querySelectorAll('.view-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeView = btn.getAttribute('data-view-tab');
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-clear-res-filter').addEventListener('click', () => {
+        state.selectedTargetId = '';
+        saveState();
+        renderActivePhase();
+      });
+
+      function resetResourceForm() {
+        document.getElementById('res-edit-id').value = '';
+        document.getElementById('res-title').value = '';
+        document.getElementById('res-url').value = '';
+        document.getElementById('res-target').value = state.selectedTargetId || '';
+        document.getElementById('res-tag').value = 'Official Docs';
+        document.getElementById('resource-form-mode-label').classList.add('hidden');
+        document.getElementById('btn-cancel-edit-resource').classList.add('hidden');
+        document.getElementById('btn-submit-resource-label').textContent = 'Link Resource';
+      }
+
+      document.getElementById('btn-cancel-edit-resource').addEventListener('click', resetResourceForm);
+
+      document.getElementById('form-link-resource').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phase = state.phases.find(p => p.id === state.activePhaseId) || state.phases[0];
+        const editId = document.getElementById('res-edit-id').value;
+        const title = document.getElementById('res-title').value.trim();
+        const url = document.getElementById('res-url').value.trim();
+        const targetId = document.getElementById('res-target').value;
+        const tag = document.getElementById('res-tag').value;
+        if (!title || !url) return;
+
+        if (editId) {
+          const target = phase.resources.find(r => r.id === editId);
+          if (target) {
+            target.title = title;
+            target.url = url;
+            target.targetId = targetId;
+            target.tag = tag;
+          }
+        } else {
+          phase.resources.push({ id: 'res-' + Date.now(), title, url, targetId, tag });
+        }
+        saveState();
+        resetResourceForm();
+        renderActivePhase();
+      });
+
+      document.getElementById('btn-add-resource-top').addEventListener('click', () => {
+        state.activeView = 'phases';
+        saveState();
+        renderAll();
+        if (window.innerWidth < 1280) openResources();
+        setTimeout(() => document.getElementById('res-title').focus(), 100);
+      });
+
+      let modalMode = 'export';
+      function openModal(mode) {
+        modalMode = mode;
+        const modal = document.getElementById('json-modal');
+        const ta = document.getElementById('json-modal-textarea');
+        const feedback = document.getElementById('json-modal-feedback');
+        feedback.classList.add('hidden');
+        if (mode === 'export') {
+          document.getElementById('json-modal-title').textContent = 'Export Progress JSON';
+          document.getElementById('json-modal-desc').textContent = 'Copy your Sentinel v8 roadmap progress, concept lab predictions, and linked resources below.';
+          document.getElementById('btn-modal-action-label').textContent = 'Copy JSON';
+          ta.value = JSON.stringify(state, null, 2);
+          ta.readOnly = true;
+        } else {
+          document.getElementById('json-modal-title').textContent = 'Import Progress JSON';
+          document.getElementById('json-modal-desc').textContent = 'Paste a previously exported JSON snapshot to restore your progress.';
+          document.getElementById('btn-modal-action-label').textContent = 'Apply JSON';
+          ta.value = '';
+          ta.readOnly = false;
+        }
+        modal.classList.remove('hidden');
+      }
+      function closeModal() {
+        document.getElementById('json-modal').classList.add('hidden');
+      }
+
+      document.getElementById('btn-export-json').addEventListener('click', () => openModal('export'));
+      document.getElementById('btn-import-json').addEventListener('click', () => openModal('import'));
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-modal-cancel').addEventListener('click', closeModal);
+
+      document.getElementById('btn-modal-action').addEventListener('click', () => {
+        const ta = document.getElementById('json-modal-textarea');
+        const feedback = document.getElementById('json-modal-feedback');
+        if (modalMode === 'export') {
+          ta.select();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value);
+          } catch (e) {}
+          feedback.textContent = 'JSON selected & copied to clipboard.';
+          feedback.className = 'font-mono text-mono-xs text-secondary';
+          feedback.classList.remove('hidden');
+        } else {
+          try {
+            const parsed = JSON.parse(ta.value);
+            if (!parsed || !Array.isArray(parsed.phases)) throw new Error('Invalid');
+            state = Object.assign({}, DEFAULT_STATE, parsed);
+            saveState();
+            renderAll();
+            closeModal();
+          } catch (err) {
+            feedback.textContent = 'Invalid JSON format. Please check your input.';
+            feedback.className = 'font-mono text-mono-xs text-error';
+            feedback.classList.remove('hidden');
+          }
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
