@@ -183,7 +183,7 @@ export function TopNav({
           <span className="font-mono text-mono-xs text-on-surface-variant uppercase tracking-wider shrink-0">
             Overall Progress
           </span>
-          <div className="flex-1 max-w-md h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+          <div className="flex-1 max-w-[28rem] h-1.5 rounded-full bg-surface-container-high overflow-hidden">
             <div
               className="h-full rounded-full bg-secondary transition-all duration-200"
               style={{ width: `${globalStats.pct}%` }}

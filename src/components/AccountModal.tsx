@@ -62,6 +62,7 @@ export function AccountModal({
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showSetupSteps, setShowSetupSteps] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
     text: string;
@@ -75,8 +76,6 @@ export function AccountModal({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const client = getSupabaseClient();
-    if (!client) return;
 
     const cleanUsername = username.trim();
     const usernameError = validateUsername(cleanUsername);
@@ -96,6 +95,16 @@ export function AccountModal({
     if (authMode === 'signup' && password !== confirmPassword) {
       setFeedback({
         text: 'Passwords do not match.',
+        isError: true,
+      });
+      return;
+    }
+
+    const client = getSupabaseClient();
+    if (!client) {
+      setShowSetupSteps(true);
+      setFeedback({
+        text: 'Supabase is not connected in this environment yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Vercel or .env.local to activate cloud accounts.',
         isError: true,
       });
       return;
@@ -185,9 +194,9 @@ export function AccountModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="account-modal-title"
-        className="w-full max-w-lg rounded-md bg-surface border border-zinc-border overflow-hidden flex flex-col"
+        className="w-full max-w-[32rem] max-h-[90vh] rounded-md bg-surface border border-zinc-border overflow-hidden flex flex-col"
       >
-        <header className="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between">
+        <header className="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between shrink-0">
           <div className="flex items-center gap-sm">
             <Cloud className="w-4 h-4 text-primary" aria-hidden="true" />
             <h2
@@ -207,7 +216,7 @@ export function AccountModal({
           </button>
         </header>
 
-        <div className="p-xl flex flex-col gap-md">
+        <div className="p-xl flex flex-col gap-md overflow-y-auto">
           {/* Always-on local storage status */}
           <div className="rounded bg-zinc-ground border border-zinc-border px-md py-sm flex items-center justify-between gap-sm">
             <div className="flex items-center gap-xs text-on-surface">
@@ -223,47 +232,60 @@ export function AccountModal({
             )}
           </div>
 
-          {!configured ? (
-            <div className="flex flex-col gap-md">
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Your progress saves automatically in this browser right now. To add username + password cloud sync across devices on Vercel + Supabase:
-              </p>
-              <ol className="flex flex-col gap-xs font-body text-body-sm text-on-surface">
-                <li className="px-md py-sm rounded bg-zinc-ground border border-zinc-border">
-                  <span className="font-mono text-mono-xs text-primary mr-xs">01.</span>
-                  Run{' '}
-                  <span className="font-mono text-mono-xs text-secondary">
-                    supabase/schema.sql
-                  </span>{' '}
-                  in your Supabase SQL Editor to create{' '}
-                  <span className="font-mono text-mono-xs">profiles</span>,{' '}
-                  <span className="font-mono text-mono-xs">roadmap_states</span>, and Row-Level Security policies.
-                </li>
-                <li className="px-md py-sm rounded bg-zinc-ground border border-zinc-border">
-                  <span className="font-mono text-mono-xs text-primary mr-xs">02.</span>
-                  In Supabase Dashboard →{' '}
-                  <span className="font-mono text-mono-xs">
-                    Authentication → Providers → Email
-                  </span>
-                  , turn <span className="font-mono text-mono-xs text-secondary">OFF</span>{' '}
-                  &ldquo;Confirm email&rdquo; so username + password accounts work without email verification.
-                </li>
-                <li className="px-md py-sm rounded bg-zinc-ground border border-zinc-border">
-                  <span className="font-mono text-mono-xs text-primary mr-xs">03.</span>
-                  Add{' '}
-                  <span className="font-mono text-mono-xs text-secondary">
-                    VITE_SUPABASE_URL
-                  </span>{' '}
-                  and{' '}
-                  <span className="font-mono text-mono-xs text-secondary">
-                    VITE_SUPABASE_ANON_KEY
-                  </span>{' '}
-                  in Vercel Environment Variables (or local{' '}
-                  <span className="font-mono text-mono-xs">.env.local</span>), then redeploy.
-                </li>
-              </ol>
+          {!configured && (
+            <div className="rounded border border-amber-border bg-amber-tint-soft px-md py-sm flex flex-col gap-sm">
+              <div className="flex items-center justify-between gap-sm">
+                <span className="font-mono text-mono-xs text-amber">
+                  Cloud Sync Offline (Supabase env vars not set)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowSetupSteps((prev) => !prev)}
+                  className="font-mono text-mono-xs text-on-surface underline hover:text-primary cursor-pointer shrink-0"
+                >
+                  {showSetupSteps ? 'Hide Setup' : 'Setup Steps'}
+                </button>
+              </div>
+              {showSetupSteps && (
+                <ol className="flex flex-col gap-xs font-body text-body-sm text-on-surface pt-xs border-t border-amber-border">
+                  <li className="px-sm py-xs rounded bg-zinc-ground border border-zinc-border">
+                    <span className="font-mono text-mono-xs text-primary mr-xs">01.</span>
+                    Run{' '}
+                    <span className="font-mono text-mono-xs text-secondary">
+                      supabase/schema.sql
+                    </span>{' '}
+                    in Supabase SQL Editor to create{' '}
+                    <span className="font-mono text-mono-xs">profiles</span>,{' '}
+                    <span className="font-mono text-mono-xs">roadmap_states</span>, and RLS policies.
+                  </li>
+                  <li className="px-sm py-xs rounded bg-zinc-ground border border-zinc-border">
+                    <span className="font-mono text-mono-xs text-primary mr-xs">02.</span>
+                    In Supabase Dashboard →{' '}
+                    <span className="font-mono text-mono-xs">
+                      Authentication → Providers → Email
+                    </span>
+                    , turn <span className="font-mono text-mono-xs text-secondary">OFF</span>{' '}
+                    &ldquo;Confirm email&rdquo;.
+                  </li>
+                  <li className="px-sm py-xs rounded bg-zinc-ground border border-zinc-border">
+                    <span className="font-mono text-mono-xs text-primary mr-xs">03.</span>
+                    Add{' '}
+                    <span className="font-mono text-mono-xs text-secondary">
+                      VITE_SUPABASE_URL
+                    </span>{' '}
+                    and{' '}
+                    <span className="font-mono text-mono-xs text-secondary">
+                      VITE_SUPABASE_ANON_KEY
+                    </span>{' '}
+                    in Vercel Environment Variables (or local{' '}
+                    <span className="font-mono text-mono-xs">.env.local</span>), then redeploy.
+                  </li>
+                </ol>
+              )}
             </div>
-          ) : user ? (
+          )}
+
+          {user ? (
             <div className="flex flex-col gap-md">
               <div className="rounded bg-zinc-ground border border-zinc-border p-md flex items-center justify-between gap-md">
                 <div className="min-w-0">

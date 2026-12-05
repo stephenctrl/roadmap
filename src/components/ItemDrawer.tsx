@@ -184,7 +184,7 @@ export function ItemDrawer({
       />
       <aside
         aria-label="Item details and linked resources"
-        className="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-surface border-l border-zinc-border flex flex-col overflow-hidden"
+        className="fixed inset-y-0 right-0 z-50 w-full max-w-[32rem] bg-surface border-l border-zinc-border flex flex-col overflow-hidden"
       >
         <header className="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between gap-md">
           <div className="flex items-center gap-sm min-w-0">

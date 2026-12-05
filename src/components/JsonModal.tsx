@@ -65,7 +65,7 @@ export function JsonModal({ mode, state, onClose, onImport }: JsonModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="json-modal-title"
-        className="w-full max-w-2xl rounded-md bg-surface border border-zinc-border overflow-hidden flex flex-col"
+        className="w-full max-w-[42rem] rounded-md bg-surface border border-zinc-border overflow-hidden flex flex-col"
       >
         <header className="px-xl py-md border-b border-zinc-border bg-surface-container-low flex items-center justify-between">
           <h2 id="json-modal-title" className="font-headline text-headline-md text-on-surface">
